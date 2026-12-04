@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Говори – Russisch</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Говори">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10141d" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, focused learning companion — short sessions, clear feedback, no noise
+   IDEA: a Russian school exercise book (тетрадь в клетку) with its red margin line
+   PICTURE: the exercise itself — big Cyrillic on squared paper, a tracing pad
+   COLOUR+TYPE: ink blue on white grid, red margin, green for correct; PT Sans / PT Serif (made for Cyrillic), Marck Script for handwriting
+   LAYOUT: one phone column up to 640px, bottom tab bar, sessions take the whole sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141d);--grid:light-dark(rgba(43,84,170,.085),rgba(140,170,240,.06));--ink:light-dark(#1b2a5a,#e6ebf7);--mute:light-dark(#5a6789,#9aa6c4);--line:light-dark(#d5dcec,#2a3346);--card:light-dark(#ffffff,#171c28);--red:light-dark(#d23a2e,#ff6f61);--ok:light-dark(#1d7f48,#4fd08a);--okbg:light-dark(#e7f5ed,#13301f);--badbg:light-dark(#fbeae8,#3a1b18);--blue:light-dark(#2348b8,#87a3ff);--onblue:light-dark(#ffffff,#0d1220);--soft:light-dark(#eef2fb,#1d2434)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:17px/1.5 "PT Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.ru{font-family:"PT Serif",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sheet{position:relative;max-width:640px;margin:0 auto;padding:0 18px 120px 38px}
+.sheet::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--red);opacity:.5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 8px}
+.brand{font:700 24px/1 "PT Serif",serif;letter-spacing:.01em}.brand small{font:400 14px "PT Sans";color:var(--mute);margin-left:6px}
+.chips{display:flex;gap:8px}.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:700;white-space:nowrap}
+.chip svg{width:17px;height:17px}
+h1{font:700 clamp(30px,7vw,40px)/1.08 "PT Serif",serif;margin:10px 0 6px;text-wrap:balance}
+h2{font:700 19px/1.25 "PT Sans";margin:28px 0 10px}
+p{margin:0 0 10px}.mute{color:var(--mute)}.small{font-size:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;text-decoration:none}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--onblue)}.btn.wide{width:100%}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>.btn{flex:1 1 140px}
+.ic{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1.5px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabs>div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--mute);text-decoration:none;font-size:12px;font-weight:700;border-radius:10px}
+.tabs a[aria-current=page]{color:var(--blue);background:var(--soft)}
+body.insess .tabs{display:none}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:min(92vw,520px);font-size:15px;transition:.25s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.dlg{position:fixed;inset:0;background:rgba(10,14,25,.45);display:grid;place-items:center;padding:20px;z-index:10}.dlg[hidden]{display:none}
+.dlg .card{max-width:380px;width:100%}
+</style>
+<div class="sheet">
+<header class="top"><div class="brand">Говори́<small>Russisch für dich</small></div><div class="chips" id="chips"></div></header>
+<main id="view"><p class="mute">Lädt …</p></main>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin:8px 0 6px}
+.ring{position:relative;width:132px;height:132px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 34px/1 "PT Serif"}.ring b small{display:block;font:400 13px "PT Sans";color:var(--mute);margin-top:4px}
+.wk{display:flex;gap:6px;margin-top:10px}.wk span{display:grid;justify-items:center;gap:3px;font-size:12px;color:var(--mute)}
+.wk i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}.wk i.f1{background:var(--soft);border-color:var(--blue)}.wk i.f2{background:var(--blue);border-color:var(--blue)}.wk .t{color:var(--ink);font-weight:700}
+.todo{display:grid;gap:10px}
+.task{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:64px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.task .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;color:var(--blue)}
+.task.dn .n{background:var(--ok);color:#fff}.task b{display:block}.task span.s{display:block;font-size:14.5px;color:var(--mute)}
+.task.dn{opacity:.75}
+</style>
+
+<style>
+.les{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;text-align:left;width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);margin-bottom:10px}
+.les .lt{grid-column:1/-1;font-size:28px;letter-spacing:.12em;line-height:1.1}
+.les b{display:block}.les .ld{font-size:14.5px;color:var(--mute)}
+.les .st{font-weight:700;color:var(--blue);white-space:nowrap}.les.fin .st{color:var(--ok)}.les.nx{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.abc button{min-height:60px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:700 24px/1 "PT Serif";display:grid;place-items:center;gap:2px;padding:6px}
+.abc button small{font:400 12px "PT Sans";color:var(--mute)}
+.abc button.on{border-color:var(--blue);color:var(--blue)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.stat div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font:700 28px/1.1 "PT Serif"}.stat span{font-size:13.5px;color:var(--mute)}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cat .bar{grid-column:1/-1}
+.bar{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.slist{list-style:none;margin:0;padding:0}.slist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.slist li i{color:var(--ok);font-style:normal;font-weight:700}
+.set{padding:14px 0;border-bottom:1px solid var(--line)}.set>b{display:block;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15.5px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+</style>
+
+<style>
+.sh{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.sh .bar{flex:1;height:12px}.sh .bar i{transition:width .3s}
+.sxp{font-weight:700;color:var(--blue);white-space:nowrap;font-size:15px}
+.lbl{font-weight:700;color:var(--mute);margin:0 0 10px}
+.new{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:0 7px;font-size:13px;margin-right:6px;vertical-align:1px}
+.big{font-size:clamp(38px,10vw,56px);line-height:1.15;font-weight:700;margin:4px 0 12px;overflow-wrap:anywhere}
+.fde{font:700 clamp(24px,6vw,32px)/1.25 "PT Sans";margin:4px 0 14px;text-wrap:balance}
+.tr{font-style:italic;color:var(--mute);margin:-6px 0 8px}
+.letter{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.letter div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px 8px;text-align:center}
+.letter .L{display:block;font:700 clamp(64px,18vw,96px)/1 "PT Sans"}.letter .C{display:block;font:400 clamp(60px,17vw,90px)/1.05 "Marck Script",cursive}
+.letter small{color:var(--mute);font-size:13px}
+.hint{font-size:19px;margin:0 0 14px}
+.ex{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.exw{font-size:30px;font-weight:700;line-height:1.2}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+.opt{min-height:64px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.opt.ru{font-size:24px}.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.opt.bad{border-color:var(--red);background:var(--badbg);color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{border-radius:14px;padding:14px 16px;margin:0 0 14px;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--red)}
+.fb>b{display:block;font-size:19px;margin-bottom:4px}.fb.ok>b{color:var(--ok)}.fb.bad>b{color:var(--red)}
+.fbr{display:flex;align-items:center;justify-content:space-between;gap:10px}.fbr .ru{font-size:22px;font-weight:700}
+.fc{text-align:center;padding:26px 16px;margin-bottom:16px}.fc hr{border:0;border-top:1.5px dashed var(--line);margin:16px 0}
+.fc .fde{margin:0}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate button{min-height:58px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;padding:6px 4px}
+.rate button:first-child{color:var(--red)}.rate button:nth-child(3){border-color:var(--blue);color:var(--blue)}
+.pad{position:relative;height:250px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);margin-bottom:12px;touch-action:none;overflow:hidden}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.ans{min-height:110px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:10px 4px;margin-bottom:14px;background:repeating-linear-gradient(transparent 0 52px,var(--line) 52px 54px)}
+.ans .mute{padding:10px 6px;font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.tile{min-height:46px;padding:6px 14px;border-radius:12px;border:1.5px solid var(--line);border-bottom-width:3.5px;background:var(--card);font-size:21px}
+.tile.gone{visibility:hidden}
+.done{text-align:center;padding-top:20px}.done svg{width:120px;height:120px}
+.done .stat{text-align:left}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin:8px 0 16px}
+.modes button{min-height:44px;border:0;border-radius:9px;background:transparent;font-weight:700}
+.modes button[aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.scn{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.scn button{text-align:left;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);min-height:88px}
+.scn b{display:block;font-size:17px;margin-bottom:2px}.scn span{font-size:14px;color:var(--mute)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.chat{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.msg{max-width:90%;padding:10px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card)}
+.msg.ai{align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--soft);border-color:transparent;border-bottom-right-radius:4px}
+.msg .ru{font-size:20px;line-height:1.35}.msg .tr{margin:2px 0 0;font-size:15px}
+.msg.think{color:var(--mute);font-style:italic;display:flex;align-items:center;gap:10px}
+.mt{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mini{min-height:38px;padding:4px 10px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.mini svg{width:18px;height:18px}.wchip{font-weight:400}.wchip.on{color:var(--ok);border-color:var(--ok)}
+.de{margin-top:6px;color:var(--mute);font-size:15.5px}
+.corr{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--badbg);border-left:3px solid var(--red);font-size:15px}
+.corr .ru{font-size:18px;font-weight:700}.okline{color:var(--ok);font-size:14px;margin-top:4px;font-weight:700}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+textarea{width:100%;min-height:56px;max-height:180px;resize:vertical;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:19px/1.4 "PT Serif",serif}
+textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.tools{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.ic.on{background:var(--red);border-color:var(--red);color:#fff}
+.partial{color:var(--mute);font-style:italic;font-size:15px;min-height:1.3em;margin-top:4px}
+.kb{display:grid;gap:5px;margin-top:10px}.kb div{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1 1 0;max-width:44px;min-height:44px;border-radius:8px;border:1.5px solid var(--line);border-bottom-width:3px;background:var(--card);font:20px "PT Serif",serif;padding:0}
+.kb button.w{max-width:none;flex:2 1 0;font:700 14px "PT Sans",sans-serif}
+.task-card{margin-bottom:14px}.hintt{color:var(--blue);font-size:15px;margin-top:6px}
+.err{color:var(--red);font-weight:700;margin:8px 0}
+.flist{margin:10px 0 0;padding-left:18px}.flist li{margin-bottom:8px}.flist s{color:var(--red)}
+.m3{grid-template-columns:repeat(3,1fr)}
+.gap{display:inline-block;min-width:3em;border-bottom:3px solid var(--blue);color:transparent;line-height:1}
+.fill{color:var(--blue)}
+.gsent{font-size:clamp(24px,6.5vw,32px);font-weight:700;line-height:1.35;margin:4px 0 10px}
+.gt{border-collapse:collapse;width:100%;margin:6px 0 14px;font-size:15.5px}.gt th,.gt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.gt th{font-size:13.5px;color:var(--mute)}.gt td.ru{font-size:18px;white-space:nowrap}
+.tips{padding-left:20px;margin:0 0 16px}.tips li{margin-bottom:8px}
+.aitxt{white-space:pre-wrap;margin-bottom:12px;font-size:16px}
+.rtext{display:grid;gap:10px;margin-bottom:14px}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}.rs.op{border-color:var(--blue)}
+.rsb{border:0;background:none;padding:0;text-align:left;font:21px/1.45 "PT Serif",serif;color:var(--ink)}
+.rs .de,.rs .tr{grid-column:1/-1;margin:0}
+.gm{margin-bottom:10px}.gm .les{margin-bottom:6px}.les .rt{font-size:24px;letter-spacing:0}
+.tseg{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}.tseg button{flex:none}
+@media(max-width:440px){.brand small{display:none}}
+@media(max-width:380px){.rate{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.wk{justify-content:center}}
+</style>
+
+<nav class="tabs" id="tabs" aria-label="Bereiche"><div>
+<a href="#heute" data-r="heute"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Heute</a>
+<a href="#alphabet" data-r="alphabet"><svg width="24" height="24" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor" font-family="PT Serif,serif">Аб</text></svg>Alphabet</a>
+<a href="#woerter" data-r="woerter"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/></svg>Wörter</a>
+<a href="#ueben" data-r="ueben"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>Üben</a>
+<a href="#tutor" data-r="tutor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>Tutor</a>
+<a href="#einstellungen" data-r="einstellungen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Optionen</a>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+<div class="dlg" id="dlg" hidden><div class="card"><p><b>Fortschritt wirklich löschen?</b></p><p class="mute small">Alle Lektionen, Karten, XP und der Streak werden zurückgesetzt. Das lässt sich nicht rückgängig machen.</p><div class="row"><button class="btn" data-act="dlgno">Abbrechen</button><button class="btn pri" data-act="resetyes" style="background:var(--red);border-color:var(--red)">Löschen</button></div></div></div>
+
+<script>
+{
+const LS='govori-v1';
+const CLAUDE_URL='https://claude.ai/artifact/FX6bTxkAjP8BMAteWQezsc';
+const INCLAUDE=()=>!!(window.claude&&window.claude.use);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>String(s).replace(/́/g,'');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dk(d)};
+
+/* ---------- Inhalte ---------- */
+const LT=[['А','a','„a“ wie in Apfel'],['К','k','„k“ wie bei uns'],['М','m','„m“ wie bei uns'],['О','o','„o“ – unbetont klingt es aber wie „a“ (молоко́ → „malakó“)'],['Т','t','„t“ wie bei uns'],
+['В','w','„w“ wie in Wasser – kein B!'],['Е','je','„je“ wie in Jena, nach Konsonanten ein weiches „e“'],['Н','n','„n“ – kein H!'],['Р','r','gerolltes „r“ – kein P!'],['С','s','stimmloses „s“ wie in Bus – kein C/K!'],['У','u','„u“ wie in Uhr – kein Y!'],['Х','ch','„ch“ wie in Bach – kein X!'],
+['Б','b','„b“ wie in Ball'],['Г','g','„g“ wie in Garten'],['Д','d','„d“ wie in Dach'],['Л','l','„l“, etwas dunkler als bei uns'],['П','p','„p“ wie in Papa'],['И','i','„i“ wie in Igel'],
+['З','s (summend)','stimmhaftes „s“ wie in Sonne – sieht aus wie eine 3'],['Ф','f','„f“ wie in Fisch'],['Й','j (kurz)','kurzes „i“ wie in Mai, steht nach Vokalen'],['Ц','z','„z“ wie in Zeit'],['Ч','tsch','„tsch“ wie in Matsch'],
+['Ж','sch (summend)','stimmhaftes „sch“ wie in Garage oder Journal'],['Ш','sch','hartes „sch“ wie in Schule'],['Щ','schtsch','langes, weiches „sch“ – Zunge weiter vorn'],
+['Я','ja','„ja“ wie in Jacke'],['Ю','ju','„ju“ wie in Jugend'],['Ё','jo','„jo“ wie in Joghurt – immer betont'],['Э','e','offenes „e“ wie in Ende'],['Ы','y','dumpfes „i“ – gibt es im Deutschen nicht, Zunge weit hinten'],
+['Ь','(weich)','Weichheitszeichen: kein eigener Laut, macht den Konsonanten davor weich'],['Ъ','(hart)','Härtezeichen: kein Laut, trennt mit einer kleinen Pause']];
+const LET={};LT.forEach(([c,s,h])=>LET[c]={lo:c.toLowerCase(),s,h});
+const ABC='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
+const G=[
+{t:'Wie im Deutschen',d:'Sehen aus und klingen wie bei uns – der leichte Einstieg.',l:'АКМОТ',w:[['ма́ма','Mama'],['кот','Kater'],['там','dort'],['так','so'],['как','wie'],['мак','Mohn'],['ток','Strom'],['а́том','Atom']]},
+{t:'Falsche Freunde',d:'Sehen bekannt aus, klingen aber anders. Hier passieren die meisten Lesefehler.',l:'ВЕНРСУХ',w:[['нос','Nase'],['рука́','Hand'],['сок','Saft'],['вот','da ist / hier'],['торт','Torte'],['рот','Mund'],['нет','nein'],['мо́ре','Meer'],['метро́','U-Bahn'],['у́тро','Morgen (früh)'],['су́мка','Tasche'],['окно́','Fenster'],['вку́сно','lecker'],['мост','Brücke'],['у́хо','Ohr'],['хор','Chor']]},
+{t:'Neue Formen',d:'Unbekannte Zeichen für Laute, die du längst kennst.',l:'БГДЛПИ',w:[['брат','Bruder'],['да','ja'],['дом','Haus'],['па́па','Papa'],['хлеб','Brot'],['го́род','Stadt'],['приве́т','Hallo'],['спаси́бо','danke'],['пока́','tschüss'],['соба́ка','Hund'],['друг','Freund'],['голова́','Kopf'],['игра́','Spiel']]},
+{t:'Noch mehr neue Formen',d:'Das summende з, das kurze й und die Laute „z“ und „tsch“.',l:'ЗФЙЦЧ',w:[['зима́','Winter'],['кафе́','Café'],['фо́то','Foto'],['мой','mein'],['чай','Tee'],['час','Stunde'],['что','was'],['у́лица','Straße'],['оте́ц','Vater'],['здра́вствуйте','Guten Tag (formell)'],['почему́','warum'],['за́втра','morgen']]},
+{t:'Die Zischlaute',d:'Drei Arten von „sch“ – im Hören kennst du sie alle.',l:'ЖШЩ',w:[['жена́','Ehefrau'],['хорошо́','gut'],['ба́бушка','Oma'],['де́душка','Opa'],['уже́','schon'],['борщ','Borschtsch'],['ча́шка','Tasse'],['шко́ла','Schule'],['ничего́','nichts / macht nichts'],['щи','Kohlsuppe'],['жа́рко','heiß (Wetter)']]},
+{t:'Vokale mit „j“ und das ы',d:'я, ю, ё bringen ein „j“ mit. э und ы ergänzen die Vokale.',l:'ЯЮЁЭЫ',w:[['я','ich'],['моя́','meine'],['люблю́','ich liebe'],['ёлка','Tannenbaum'],['ещё','noch'],['э́то','das (ist)'],['мы','wir'],['ты','du'],['вы','ihr / Sie'],['сыр','Käse'],['ю́бка','Rock'],['до́брый','gut / gütig'],['язы́к','Sprache / Zunge']]},
+{t:'Die stummen Zeichen',d:'ь und ъ haben keinen eigenen Laut, verändern aber die Aussprache.',l:'ЬЪ',w:[['мать','Mutter'],['семья́','Familie'],['день','Tag'],['пить','trinken'],['ско́лько','wie viel'],['то́лько','nur'],['учи́тель','Lehrer'],['подъе́зд','Hauseingang'],['съесть','aufessen'],['объясни́ть','erklären']]}];
+const EX={};G.forEach(g=>{for(const c of g.l){const lo=c.toLowerCase();EX[c]=g.w.find(w=>plain(w[0]).includes(lo))||G.flatMap(x=>x.w).find(w=>plain(w[0]).includes(lo))||[lo,'']}});
+
+const V={
+gruss:{t:'Begrüßung & Smalltalk',c:[['приве́т','Hallo (locker)'],['здра́вствуйте','Guten Tag (formell)'],['до́брое у́тро','Guten Morgen'],['до́брый день','Guten Tag'],['до́брый ве́чер','Guten Abend'],['пока́','Tschüss'],['до свида́ния','Auf Wiedersehen'],['до за́втра','Bis morgen'],['споко́йной но́чи','Gute Nacht'],['как дела́?','Wie geht’s?'],['хорошо́, спаси́бо','Gut, danke'],['а у тебя́?','Und bei dir?'],['что но́вого?','Was gibt’s Neues?'],['непло́хо','Nicht schlecht'],['всё в поря́дке','Alles in Ordnung'],['пожа́луйста','Bitte / Gern geschehen'],['извини́','Entschuldige'],['коне́чно','Natürlich'],['мо́жет быть','Vielleicht'],['то́чно','Genau'],['без пробле́м','Kein Problem'],['я согла́сен','Ich bin einverstanden']]},
+fam:{t:'Familie & Leute',c:[['ма́ма','Mama'],['па́па','Papa'],['роди́тели','Eltern'],['брат','Bruder'],['сестра́','Schwester'],['ба́бушка','Oma'],['де́душка','Opa'],['семья́','Familie'],['сын','Sohn'],['дочь','Tochter'],['друг','Freund'],['подру́га','Freundin'],['сосе́д','Nachbar']]},
+frag:{t:'Fragewörter',c:[['что?','was?'],['кто?','wer?'],['где?','wo?'],['куда́?','wohin?'],['когда́?','wann?'],['почему́?','warum?'],['ско́лько?','wie viel?'],['как?','wie?']]},
+zeit:{t:'Zeit & Häufigkeit',c:[['сего́дня','heute'],['за́втра','morgen'],['вчера́','gestern'],['сейча́с','jetzt'],['пото́м','später / danach'],['всегда́','immer'],['ча́сто','oft'],['иногда́','manchmal'],['никогда́','nie'],['уже́','schon'],['ещё','noch']]},
+verb:{t:'Wichtige Verben (ich-Form)',c:[['я хочу́','ich will'],['я могу́','ich kann'],['мне на́до','ich muss'],['я люблю́','ich liebe / mag'],['я ду́маю','ich denke'],['я говорю́','ich spreche / sage'],['я де́лаю','ich mache'],['я рабо́таю','ich arbeite'],['я живу́','ich wohne / lebe'],['у меня́ есть','ich habe'],['я иду́','ich gehe (zu Fuß)'],['я е́ду','ich fahre'],['я ви́жу','ich sehe'],['я зна́ю','ich weiß'],['я понима́ю','ich verstehe'],['я жду','ich warte'],['я учу́','ich lerne'],['я ем','ich esse'],['я пью','ich trinke'],['я сплю','ich schlafe']]},
+haus:{t:'Alltag & Essen',c:[['дом','Haus'],['до́ма','zu Hause'],['домо́й','nach Hause'],['рабо́та','Arbeit'],['вода́','Wasser'],['чай','Tee'],['ко́фе','Kaffee'],['хлеб','Brot'],['еда́','Essen'],['вку́сно','lecker'],['я хочу́ есть','Ich habe Hunger'],['я уста́л','Ich bin müde'],['о́чень','sehr'],['мно́го','viel'],['ма́ло','wenig'],['хорошо́','gut'],['пло́хо','schlecht'],['хо́лодно','(es ist) kalt'],['тепло́','(es ist) warm'],['пого́да','Wetter'],['де́ньги','Geld'],['маши́на','Auto']]},
+satz:{t:'Ganze Sätze fürs Gespräch',c:[['как тебя́ зову́т?','Wie heißt du?'],['меня́ зову́т …','Ich heiße …'],['что ты де́лаешь?','Was machst du?'],['я учу́ ру́сский язы́к','Ich lerne Russisch'],['говори́ ме́дленнее, пожа́луйста','Sprich bitte langsamer'],['как э́то сказа́ть по-ру́сски?','Wie sagt man das auf Russisch?'],['повтори́, пожа́луйста','Wiederhol bitte'],['я не по́нял','Ich hab’s nicht verstanden'],['у меня́ нет вре́мени','Ich habe keine Zeit'],['у тебя́ есть вре́мя?','Hast du Zeit?'],['как прошёл твой день?','Wie war dein Tag?'],['что ты сего́дня де́лал?','Was hast du heute gemacht?'],['я был на рабо́те','Ich war bei der Arbeit'],['позвони́ мне','Ruf mich an'],['я тебе́ позвоню́ пото́м','Ich rufe dich später an'],['дава́й пое́дим','Lass uns essen'],['сего́дня хоро́шая пого́да','Heute ist schönes Wetter'],['мне нра́вится','Es gefällt mir'],['я не зна́ю','Ich weiß nicht'],['не волну́йся','Mach dir keine Sorgen']]}};
+const CARDS=[],CM={};for(const[k,v]of Object.entries(V))v.c.forEach(([ru,de],i)=>{const c={id:k+'-'+i,ru,de,cat:k};CARDS.push(c);CM[c.id]=c});
+V.eigen={t:'Eigene Karten vom Tutor',c:[]};
+
+const SEN=[
+['Ich gehe heute zur Arbeit.','Я сего́дня иду́ на рабо́ту.',['рабо́та','идёт'],['Сего́дня я иду́ на рабо́ту.']],
+['Ich habe keine Zeit.','У меня́ нет вре́мени.',['вре́мя','я']],
+['Mein Papa wohnt in Deutschland.','Мой па́па живёт в Герма́нии.',['живу́','Герма́ния']],
+['Ich lerne Russisch.','Я учу́ ру́сский язы́к.',['у́чит','ру́сского']],
+['Wie war dein Tag?','Как прошёл твой день?',['прошла́','твоя́']],
+['Ich möchte Tee trinken.','Я хочу́ пить чай.',['хо́чет','ча́я']],
+['Ruf mich morgen an.','Позвони́ мне за́втра.',['меня́','вчера́']],
+['Wir essen zu Hause.','Мы еди́м до́ма.',['дом','ем']],
+['Was machst du heute?','Что ты де́лаешь сего́дня?',['де́лаю','где'],['Что ты сего́дня де́лаешь?']],
+['Ich verstehe dich nicht.','Я тебя́ не понима́ю.',['тебе́','понима́ет'],['Я не понима́ю тебя́.']],
+['Meine Mama ist zu Hause.','Моя́ ма́ма до́ма.',['мой','домо́й']],
+['Ich habe einen Bruder.','У меня́ есть брат.',['я','бра́та']],
+['Das Essen ist sehr lecker.','Еда́ о́чень вку́сная.',['вку́сно','мно́го']],
+['Gestern war ich bei der Arbeit.','Вчера́ я был на рабо́те.',['рабо́ту','за́втра'],['Я вчера́ был на рабо́те.']],
+['Sprich bitte langsamer.','Говори́ ме́дленнее, пожа́луйста.',['говорю́','быстре́е'],['Пожа́луйста, говори́ ме́дленнее.']],
+['Wo wohnst du?','Где ты живёшь?',['куда́','живу́']],
+['Wann kommst du nach Hause?','Когда́ ты придёшь домо́й?',['до́ма','где']],
+['Ich mag Borschtsch sehr.','Я о́чень люблю́ борщ.',['лю́бит','ма́ло']],
+['Hast du heute Zeit?','У тебя́ сего́дня есть вре́мя?',['вре́мени','меня́'],['Сего́дня у тебя́ есть вре́мя?','У тебя́ есть вре́мя сего́дня?']],
+['Ich rufe dich später an.','Я тебе́ позвоню́ пото́м.',['тебя́','позвони́'],['Я позвоню́ тебе́ пото́м.']],
+['Mein Bruder arbeitet viel.','Мой брат мно́го рабо́тает.',['рабо́таю','моя́'],['Мой брат рабо́тает мно́го.']],
+['Heute ist es kalt.','Сего́дня хо́лодно.',['холо́дный','вчера́']],
+['Ich weiß nicht, wo er ist.','Я не зна́ю, где он.',['куда́','зна́ет']],
+['Was hast du gesagt?','Что ты сказа́л?',['сказа́ть','кто']]];
+
+/* ---------- Grammatik (Version 3) ---------- */
+const GR=[
+{t:'Geschlecht & Adjektive',lv:'Grundlage',i:'Jedes Nomen ist maskulin, feminin oder neutral. Danach richten sich „mein“ und die Adjektive. Die Endung des Nomens verrät das Geschlecht fast immer.',
+tb:[['','maskulin','feminin','neutral','Plural'],['Endung','Konsonant, -й','-а, -я','-о, -е','-ы, -и'],['Beispiel','дом, чай','ма́ма, семья́','окно́, мо́ре','дома́, кни́ги'],['mein','мой','моя́','моё','мои́'],['gut','хоро́ший','хоро́шая','хоро́шее','хоро́шие']],
+p:['Männliche Personen auf -а bleiben maskulin: мой па́па, мой де́душка.','Wörter auf -ь können maskulin (день) oder feminin (мать, ночь) sein. Die musst du dir merken.','Nach г, к, х, ж, ш, ч, щ steht -ий statt -ый: хоро́ший, ру́сский.'],
+x:[['___ ма́ма до́ма.','Meine Mama ist zu Hause.',['Моя́','Мой','Моё'],'ма́ма endet auf -а → feminin → моя́.'],
+['Э́то ___ брат.','Das ist mein Bruder.',['мой','моя́','моё'],'брат endet auf einen Konsonanten → maskulin → мой.'],
+['___ па́па рабо́тает.','Mein Papa arbeitet.',['Мой','Моя́','Моё'],'па́па endet auf -а, ist aber ein Mann → maskulin → мой.'],
+['У нас ___ кварти́ра.','Wir haben eine neue Wohnung.',['но́вая','но́вый','но́вое'],'кварти́ра ist feminin → Adjektiv auf -ая.'],
+['Сего́дня ___ пого́да.','Heute ist schönes Wetter.',['хоро́шая','хоро́ший','хоро́шее'],'пого́да ist feminin → хоро́шая.'],
+['Э́то ___ окно́.','Das ist ein großes Fenster.',['большо́е','большо́й','больша́я'],'окно́ endet auf -о → neutral → большо́е.'],
+['___ роди́тели живу́т ря́дом.','Meine Eltern wohnen in der Nähe.',['Мои́','Мой','Моя́'],'роди́тели ist Plural → мои́.'],
+['Како́й ___ день!','Was für ein guter Tag!',['хоро́ший','хоро́шая','хоро́шее'],'день endet auf -ь, ist aber maskulin → хоро́ший.']]},
+{t:'Präpositiv – wo? worüber?',lv:'Fall 6',i:'Nach в und на auf die Frage где? (wo?) und nach о (über) steht der Präpositiv. Meist endet das Wort dann auf -е.',
+tb:[['Grundform','Präpositiv'],['рабо́та','на рабо́те'],['Москва́','в Москве́'],['стол','на столе́'],['Герма́ния','в Герма́нии'],['тетра́дь','в тетра́ди'],['я / ты','обо мне́ / о тебе́']],
+p:['в = in (Räume, Städte, Länder): в ко́мнате, в Кёльне.','на = auf, bei Ereignissen und offenen Orten: на рабо́те, на у́лице, на конце́рте.','Wörter auf -ия und weibliche auf -ь enden auf -и: в Росси́и, в тетра́ди.','Sonderfall: zu Hause = до́ма, ohne в.'],
+x:[['Я сейча́с на ___.','Ich bin gerade bei der Arbeit.',['рабо́те','рабо́ту','рабо́та'],'Wo? → Präpositiv: рабо́та → на рабо́те.'],
+['Мы живём в ___.','Wir leben in Deutschland.',['Герма́нии','Герма́нию','Герма́ния'],'Wörter auf -ия → -ии im Präpositiv.'],
+['Па́па сиди́т на ___.','Papa sitzt in der Küche.',['ку́хне','ку́хню','ку́хня'],'Wo? → Präpositiv. Bei Küche sagt man на ку́хне.'],
+['Де́ти игра́ют на ___.','Die Kinder spielen draußen.',['у́лице','у́лицу','у́лица'],'на у́лице = draußen (wörtlich: auf der Straße).'],
+['Ба́бушка живёт в ___.','Oma wohnt in Moskau.',['Москве́','Москву́','Москва́'],'Wo? → Präpositiv: Москва́ → в Москве́.'],
+['Мы говори́м о ___.','Wir sprechen über die Arbeit.',['рабо́те','рабо́ту','рабо́та'],'о (über) + Präpositiv.'],
+['Ключи́ лежа́т на ___.','Die Schlüssel liegen auf dem Tisch.',['столе́','стол','стола́'],'Wo? → Präpositiv: стол → на столе́.'],
+['Вчера́ я был в ___.','Gestern war ich im Laden.',['магази́не','магази́н','магази́на'],'Wo warst du? → Präpositiv: в магази́не.']]},
+{t:'Akkusativ – wen? was? wohin?',lv:'Fall 4',i:'Das direkte Objekt (кого́? что?) und die Richtung nach в oder на (куда́? – wohin?) stehen im Akkusativ.',
+tb:[['','Grundform','Akkusativ'],['feminin -а/-я','ма́ма, неде́ля','ма́му, неде́лю'],['maskulin, Sache','дом, Кёльн','дом, Кёльн'],['maskulin, Person','брат','бра́та'],['Mann auf -а','па́па','па́пу'],['neutral','окно́','окно́'],['Pronomen','я, ты, он, она́','меня́, тебя́, его́, её']],
+p:['Wo? → Präpositiv (на рабо́те). Wohin? → Akkusativ (на рабо́ту).','Lebewesen im Maskulin bekommen -а: Я ви́жу бра́та. Sachen bleiben gleich: Я ви́жу дом.','Männliche Wörter auf -а werden wie feminine gebeugt: Я жду па́пу.'],
+x:[['Я люблю́ ___.','Ich liebe Mama.',['ма́му','ма́ма','ма́ме'],'Wen? → Akkusativ: -а wird zu -у.'],
+['Ты ви́дишь ___?','Siehst du den Bruder?',['бра́та','брат','бра́ту'],'Person im Maskulin → Akkusativ wie Genitiv: бра́та.'],
+['Я иду́ на ___.','Ich gehe zur Arbeit.',['рабо́ту','рабо́те','рабо́та'],'Wohin? → Akkusativ: на рабо́ту.'],
+['Мы е́дем в ___.','Wir fahren nach Köln.',['Кёльн','Кёльне','Кёльна'],'Wohin? → Akkusativ. Maskuline Sachen und Orte bleiben gleich.'],
+['Я пью ___.','Ich trinke Wasser.',['во́ду','вода́','воде́'],'Was? → Akkusativ: вода́ → во́ду.'],
+['Я жду ___.','Ich warte auf dich.',['тебя́','тебе́','ты'],'ждать + Akkusativ: тебя́.'],
+['Она́ чита́ет ___.','Sie liest ein Buch.',['кни́гу','кни́га','кни́ге'],'Was? → Akkusativ: кни́га → кни́гу.'],
+['Я зна́ю ___ давно́.','Ich kenne ihn schon lange.',['его́','ему́','он'],'Wen? → Akkusativ: он → его́.']]},
+{t:'Genitiv – nicht haben, wessen, wie viel',lv:'Fall 2',i:'Der häufigste Fall: nach нет (es gibt nicht), у (bei, haben), без (ohne), из (aus), nach Mengen und für Besitz.',
+tb:[['','Grundform','Genitiv'],['maskulin','брат, чай','бра́та, ча́я'],['neutral','молоко́','молока́'],['feminin','ма́ма, неде́ля','ма́мы, неде́ли'],['Pronomen','я, ты, он, она́','у меня́, у тебя́, у него́, у неё']],
+p:['Haben: У меня́ есть брат. Nicht haben: У меня́ нет бра́та.','Nach г, к, х, ж, ш, ч, щ steht -и statt -ы: кни́га → кни́ги.','Besitz steht hinten: маши́на па́пы = Papas Auto.','Nach ско́лько, мно́го, ма́ло: мно́го рабо́ты, ма́ло вре́мени.'],
+x:[['У меня́ нет ___.','Ich habe keine Zeit.',['вре́мени','вре́мя','вре́менем'],'нет + Genitiv. вре́мя ist unregelmäßig: вре́мени.'],
+['У ___ день рожде́ния.','Papa hat Geburtstag.',['па́пы','па́па','па́пе'],'у + Genitiv: па́па → па́пы.'],
+['Э́то маши́на ___.','Das ist Mamas Auto.',['ма́мы','ма́ма','ма́му'],'Wessen? → Genitiv, steht hinter dem Nomen.'],
+['Я пью чай без ___.','Ich trinke Tee ohne Zucker.',['са́хара','са́хар','са́харом'],'без + Genitiv.'],
+['Ско́лько у тебя́ ___?','Wie viel Geld hast du?',['де́нег','де́ньги','деньга́м'],'ско́лько + Genitiv. де́ньги ist immer Plural, Genitiv: де́нег.'],
+['Я из ___.','Ich komme aus Deutschland.',['Герма́нии','Герма́ния','Герма́нию'],'из + Genitiv: -ия → -ии.'],
+['Дай мне стака́н ___.','Gib mir ein Glas Wasser.',['воды́','вода́','во́ду'],'Ein Glas wovon? → Genitiv: воды́.'],
+['У ___ нет бра́та.','Sie hat keinen Bruder.',['неё','она́','ей'],'у + Genitiv: она́ → у неё.']]},
+{t:'Dativ – wem? und Gefühle',lv:'Fall 3',i:'Wem etwas gegeben, gesagt oder geschrieben wird, und bei Zuständen wie „mir ist kalt“ oder „ich muss“.',
+tb:[['','Grundform','Dativ'],['maskulin','брат','бра́ту'],['feminin','ма́ма','ма́ме'],['feminin -ия','Мари́я','Мари́и'],['Pronomen','я, ты, он, она́, мы','мне, тебе́, ему́, ей, нам']],
+p:['Gefühle und Zustände: мне хо́лодно, мне нра́вится, мне ску́чно.','Müssen: мне на́до рабо́тать.','Alter: Мне два́дцать лет. Ско́лько тебе́ лет?','Zu einer Person hin: к врачу́, к ба́бушке.'],
+x:[['Позвони́ ___!','Ruf Mama an!',['ма́ме','ма́му','ма́мы'],'звони́ть кому́? → Dativ: ма́ме.'],
+['___ нра́вится э́тот фильм.','Mir gefällt dieser Film.',['Мне','Я','Меня́'],'нра́виться: wem gefällt es? → мне.'],
+['Я помога́ю ___.','Ich helfe dem Bruder.',['бра́ту','бра́та','брат'],'помога́ть кому́? → Dativ: бра́ту.'],
+['___ на́до рабо́тать.','Er muss arbeiten.',['Ему́','Он','Его́'],'на́до steht mit Dativ: ему́ на́до.'],
+['Мы е́дем к ___.','Wir fahren zu Oma.',['ба́бушке','ба́бушку','ба́бушки'],'к (zu einer Person) + Dativ.'],
+['Ско́лько ___ лет?','Wie alt bist du?',['тебе́','ты','тебя́'],'Alter steht im Dativ: тебе́ … лет.'],
+['Я написа́л ___ сообще́ние.','Ich habe Papa eine Nachricht geschrieben.',['па́пе','па́пу','па́пы'],'Wem geschrieben? → Dativ: па́пе.'],
+['___ хо́лодно.','Ihr ist kalt.',['Ей','Она́','Её'],'Zustand → Dativ: она́ → ей.']]},
+{t:'Instrumental – mit wem? womit?',lv:'Fall 5',i:'Nach с (mit), für Werkzeuge ohne Präposition und für Berufe oder Hobbys nach рабо́тать und занима́ться.',
+tb:[['','Grundform','Instrumental'],['maskulin','брат, чай','с бра́том, с ча́ем'],['neutral','молоко́','с молоко́м'],['feminin','ма́ма, семья́','с ма́мой, с семьёй'],['Pronomen','я, ты, мы','со мной, с тобо́й, с на́ми']],
+p:['Mit jemandem: Я говори́л с па́пой.','Werkzeug ohne с: писа́ть ру́чкой, есть ло́жкой.','Beruf: Он рабо́тает учи́телем. Hobby: Я занима́юсь спо́ртом.','Мы с бра́том = mein Bruder und ich.'],
+x:[['Я говори́л с ___.','Ich habe mit Papa gesprochen.',['па́пой','па́пу','па́пе'],'с (mit) + Instrumental: па́па → с па́пой.'],
+['Пойдём ___!','Komm mit mir!',['со мной','мне','меня́'],'mit mir = со мной.'],
+['Я пью ко́фе с ___.','Ich trinke Kaffee mit Milch.',['молоко́м','молоко́','молока́'],'с + Instrumental: neutral -о → -ом.'],
+['Он рабо́тает ___.','Er arbeitet als Lehrer.',['учи́телем','учи́тель','учи́теля'],'рабо́тать кем? → Instrumental.'],
+['Мы живём с ___.','Wir wohnen bei den Eltern.',['роди́телями','роди́тели','роди́телей'],'с + Instrumental Plural: -ами/-ями.'],
+['Я занима́юсь ___.','Ich mache Sport.',['спо́ртом','спорт','спо́рта'],'занима́ться чем? → Instrumental.'],
+['Ты пое́дешь с ___?','Fährst du mit uns?',['на́ми','нас','нам'],'mit uns = с на́ми.'],
+['Я ем суп ___.','Ich esse die Suppe mit dem Löffel.',['ло́жкой','ло́жку','ло́жка'],'Werkzeug ohne с → Instrumental.']]},
+{t:'Vergangenheit',lv:'Verben',i:'Die Vergangenheit ist einfach: Stamm + л. Die Endung richtet sich nicht nach der Person, sondern nach dem Geschlecht.',
+tb:[['','Endung','Beispiel'],['er / ich (Mann)','-л','де́лал'],['sie / ich (Frau)','-ла','де́лала'],['es','-ло','де́лало'],['wir, ihr, sie','-ли','де́лали']],
+p:['Als Mann sagst du immer я был, я сде́лал, als Frau я была́, я сде́лала.','быть: был, была́, бы́ло, бы́ли.','Unregelmäßig: идти́ → шёл, шла, шли · есть → ел, е́ла · мочь → мог, могла́.','что und э́то gelten als neutral: Что случи́лось?'],
+x:[['Вчера́ я ___ на рабо́те.','Gestern war ich bei der Arbeit. (Mann)',['был','была́','бы́ли'],'Ein Mann spricht → был.'],
+['Ма́ма ___ суп.','Mama hat Suppe gekocht.',['свари́ла','свари́л','свари́ли'],'ма́ма ist feminin → -ла.'],
+['Мы ___ в Москве́.','Wir waren in Moskau.',['бы́ли','был','была́'],'мы → Plural → бы́ли.'],
+['Па́па ___ телеви́зор.','Papa hat ferngesehen.',['смотре́л','смотре́ла','смотре́ли'],'па́па ist männlich → -л.'],
+['Ты уже́ ___?','Hast du schon gegessen? (zu einem Mann)',['ел','е́ла','е́ли'],'есть ist unregelmäßig: ел, е́ла, е́ли.'],
+['Сестра́ ___ домо́й.','Die Schwester ging nach Hause.',['шла','шёл','шли'],'идти́ ist unregelmäßig: шёл, шла, шли.'],
+['Я не ___ прийти́.','Ich konnte nicht kommen. (Mann)',['смог','смогла́','смо́гли'],'смочь → смог (ohne -л!), смогла́, смогли́.'],
+['Что ___?','Was ist passiert?',['случи́лось','случи́лся','случи́лась'],'что gilt als neutral → -ло(сь).']]},
+{t:'Verbaspekte – machen oder schaffen',lv:'Verben',i:'Fast jedes Verb gibt es als Paar. Das unvollendete beschreibt den Vorgang, das vollendete das Ergebnis.',
+tb:[['unvollendet (Vorgang)','vollendet (Ergebnis)'],['де́лать','сде́лать'],['чита́ть','прочита́ть'],['писа́ть','написа́ть'],['звони́ть','позвони́ть'],['покупа́ть','купи́ть']],
+p:['Unvollendet: Dauer, Wiederholung, Gewohnheit – ка́ждый день, всегда́, ча́сто, весь ве́чер.','Vollendet: einmal, abgeschlossen, mit Ergebnis – уже́, наконе́ц, за два дня.','„Was hast du gemacht?“ → Что ты де́лал? „Hast du’s geschafft?“ → Ты сде́лал?','Vollendete Verben haben keine Gegenwart: сде́лаю heißt „ich werde machen“.'],
+x:[['Я ка́ждый день ___ ма́ме.','Ich rufe Mama jeden Tag an.',['звоню́','позвоню́'],'ка́ждый день = Wiederholung → unvollendet.'],
+['Я уже́ ___ ма́ме.','Ich habe Mama schon angerufen.',['позвони́л','звони́л'],'Einmal, mit Ergebnis → vollendet.'],
+['Вчера́ я весь ве́чер ___ кни́гу.','Gestern habe ich den ganzen Abend gelesen.',['чита́л','прочита́л'],'весь ве́чер = Dauer → unvollendet.'],
+['Я ___ кни́гу за два дня.','Ich habe das Buch in zwei Tagen durchgelesen.',['прочита́л','чита́л'],'за два дня = Ergebnis in einer Zeit → vollendet.'],
+['Что ты ___ вчера́?','Was hast du gestern gemacht?',['де́лал','сде́лал'],'Allgemeine Frage nach der Tätigkeit → unvollendet.'],
+['Ты ___ дома́шнее зада́ние?','Hast du die Hausaufgabe fertig?',['сде́лал','де́лал'],'Frage nach dem Ergebnis → vollendet.'],
+['За́втра я ___ хлеб.','Morgen kaufe ich Brot.',['куплю́','покупа́ю'],'Einmal, in der Zukunft → vollendet: куплю́.'],
+['Мы всегда́ ___ проду́кты здесь.','Wir kaufen immer hier ein.',['покупа́ем','ку́пим'],'всегда́ = Gewohnheit → unvollendet.']]},
+{t:'Bewegungsverben – gehen und fahren',lv:'Verben',i:'Für „gehen“ und „fahren“ gibt es je zwei Verben: eines für eine Richtung jetzt, eines für regelmäßig oder hin und zurück.',
+tb:[['','eine Richtung, jetzt','regelmäßig / hin und zurück'],['zu Fuß','идти́: иду́, идёшь, иду́т','ходи́ть: хожу́, хо́дишь, хо́дят'],['fahren','е́хать: е́ду, е́дешь, е́дут','е́здить: е́зжу, е́здишь, е́здят']],
+p:['Ich gehe gerade nach Hause: Я иду́ домо́й.','Ich gehe jeden Tag zur Arbeit: Я хожу́ на рабо́ту.','„Ich war im Kino“ (hin und zurück): Я ходи́л в кино́.','Plan für später: пойти́ / пое́хать – За́втра мы пое́дем к ба́бушке.','Mit Bus, Auto oder Zug immer е́хать / е́здить.'],
+x:[['Сейча́с я ___ домо́й.','Ich gehe gerade nach Hause.',['иду́','хожу́'],'Jetzt, eine Richtung → идти́.'],
+['Я ка́ждый день ___ на рабо́ту пешко́м.','Ich gehe jeden Tag zu Fuß zur Arbeit.',['хожу́','иду́'],'Regelmäßig → ходи́ть.'],
+['Мы ___ в Росси́ю ка́ждое ле́то.','Wir fahren jeden Sommer nach Russland.',['е́здим','е́дем'],'Regelmäßig mit Fahrzeug → е́здить.'],
+['Куда́ ты ___? – В магази́н.','Wohin fährst du gerade? – In den Laden.',['е́дешь','е́здишь'],'Jetzt, eine Richtung → е́хать.'],
+['Вчера́ я ___ в кино́.','Gestern war ich im Kino.',['ходи́л','шёл'],'Hin und zurück → ходи́ть.'],
+['За́втра мы ___ к ба́бушке.','Morgen fahren wir zu Oma.',['пое́дем','е́здим'],'Plan, einmal → пое́хать.'],
+['Ребёнок уже́ ___.','Das Kind kann schon laufen.',['хо́дит','идёт'],'Fähigkeit, allgemein → ходи́ть.'],
+['Я ___ на авто́бусе.','Ich fahre gerade mit dem Bus.',['е́ду','иду́'],'Mit Fahrzeug → е́хать.']]},
+{t:'Zukunft',lv:'Verben',i:'Zwei Wege: бу́ду + unvollendeter Infinitiv für Vorgänge, oder einfach das vollendete Verb konjugieren.',
+tb:[['Person','быть','Beispiel'],['я','бу́ду','бу́ду рабо́тать / сде́лаю'],['ты','бу́дешь','бу́дешь рабо́тать / сде́лаешь'],['он, она́','бу́дет','бу́дет рабо́тать / сде́лает'],['мы','бу́дем','бу́дем рабо́тать / сде́лаем'],['они́','бу́дут','бу́дут рабо́тать / сде́лают']],
+p:['Nie бу́ду + vollendetes Verb: nicht „бу́ду сде́лать“, sondern сде́лаю.','Vorgang oder Dauer: Ве́чером я бу́ду смотре́ть фильм.','Ergebnis: Я тебе́ позвоню́.'],
+x:[['За́втра я ___ рабо́тать весь день.','Morgen arbeite ich den ganzen Tag.',['бу́ду','бу́дет','был'],'я → бу́ду + Infinitiv.'],
+['Я тебе́ ___ ве́чером.','Ich rufe dich heute Abend an.',['позвоню́','бу́ду позвони́ть','звоню́'],'Einmal mit Ergebnis → vollendet konjugiert. Nie бу́ду + vollendet.'],
+['Что ты ___ де́лать в суббо́ту?','Was machst du am Samstag?',['бу́дешь','бу́ду','бу́дет'],'ты → бу́дешь.'],
+['Мы ___ до́ма.','Wir werden zu Hause sein.',['бу́дем','бу́дут','бы́ли'],'мы → бу́дем.'],
+['Я ___ э́то за́втра.','Ich mache das morgen fertig.',['сде́лаю','бу́ду сде́лать','де́лаю'],'Ergebnis in der Zukunft → сде́лаю.'],
+['Они́ ___ у нас в гостя́х.','Sie werden bei uns zu Besuch sein.',['бу́дут','бу́дет','бу́дем'],'они́ → бу́дут.'],
+['Ве́чером я ___ смотре́ть фильм.','Heute Abend schaue ich einen Film.',['бу́ду','бу́дешь','бу́дут'],'я → бу́ду.'],
+['Когда́ ты ___?','Wann kommst du?',['придёшь','бу́дешь прийти́','пришёл'],'прийти́ ist vollendet → придёшь ist schon Zukunft.']]}];
+
+/* ---------- Lesetexte (Version 3) ---------- */
+const RT=[
+{id:'familie',lv:'A1',t:'Моя́ семья́',s:[['Меня́ зову́т Ми́ша.','Ich heiße Mischa.'],['Я живу́ в Герма́нии, в небольшо́м го́роде.','Ich wohne in Deutschland, in einer kleinen Stadt.'],['Мои́ роди́тели родили́сь в Росси́и.','Meine Eltern sind in Russland geboren.'],['До́ма мы говори́м и по-ру́сски, и по-неме́цки.','Zu Hause sprechen wir Russisch und Deutsch.'],['У меня́ есть ста́ршая сестра́.','Ich habe eine ältere Schwester.'],['Её зову́т А́ня.','Sie heißt Anja.'],['Ве́чером мы ча́сто у́жинаем вме́сте.','Abends essen wir oft zusammen.']],
+q:[['Wo wohnt Mischa?',['In einer kleinen Stadt in Deutschland','In Moskau','In einer großen Stadt in Russland']],['Wer ist Anja?',['Seine ältere Schwester','Seine Mutter','Seine Freundin']],['Was macht die Familie abends oft?',['Zusammen zu Abend essen','Fernsehen','Spazieren gehen']]]},
+{id:'tag',lv:'A2',t:'Обы́чный день',s:[['Я встаю́ в семь часо́в.','Ich stehe um sieben Uhr auf.'],['Снача́ла я пью ко́фе и ем бутербро́д.','Zuerst trinke ich Kaffee und esse ein belegtes Brot.'],['Пото́м я е́ду на рабо́ту на маши́не.','Dann fahre ich mit dem Auto zur Arbeit.'],['Рабо́та начина́ется в во́семь.','Die Arbeit beginnt um acht.'],['В обе́д я ем с колле́гами в столо́вой.','Mittags esse ich mit Kollegen in der Kantine.'],['Ве́чером я звоню́ ма́ме и расска́зываю, как прошёл день.','Abends rufe ich Mama an und erzähle, wie der Tag war.'],['Пе́ред сном я немно́го чита́ю.','Vor dem Schlafen lese ich ein wenig.']],
+q:[['Wann steht er auf?',['Um sieben','Um acht','Um sechs']],['Wie kommt er zur Arbeit?',['Mit dem Auto','Mit dem Bus','Zu Fuß']],['Was macht er abends?',['Er ruft Mama an','Er geht ins Kino','Er kocht für Freunde']]]},
+{id:'laden',lv:'A2',t:'В магази́не',s:[['В суббо́ту мы с па́пой пое́хали в магази́н.','Am Samstag sind Papa und ich in den Laden gefahren.'],['Нам ну́жно бы́ло купи́ть проду́кты на всю неде́лю.','Wir mussten Lebensmittel für die ganze Woche kaufen.'],['Па́па взял хлеб, молоко́ и сыр.','Papa nahm Brot, Milch und Käse.'],['А я иска́л гре́чку, но её нигде́ не́ было.','Und ich suchte Buchweizen, aber es gab ihn nirgends.'],['Тогда́ мы пошли́ в ру́сский магази́н ря́дом.','Dann gingen wir in den russischen Laden nebenan.'],['Там бы́ли и гре́чка, и пельме́ни, и вку́сные конфе́ты.','Dort gab es Buchweizen, Pelmeni und leckere Pralinen.'],['Домо́й мы верну́лись с больши́ми паке́тами.','Nach Hause kamen wir mit großen Tüten zurück.']],
+q:[['Wann waren sie einkaufen?',['Am Samstag','Am Sonntag','Am Freitag']],['Was fand er im ersten Laden nicht?',['Buchweizen','Käse','Brot']],['Wo gab es Pelmeni?',['Im russischen Laden nebenan','Im ersten Laden','Auf dem Markt']]]},
+{id:'oma',lv:'B1',t:'Звоно́к ба́бушке',s:[['Ба́бушка живёт далеко́, в Новосиби́рске.','Oma wohnt weit weg, in Nowosibirsk.'],['Мы ви́димся ре́дко, поэ́тому я звоню́ ей ка́ждое воскресе́нье.','Wir sehen uns selten, deshalb rufe ich sie jeden Sonntag an.'],['Она́ всегда́ спра́шивает, хорошо́ ли я ем и не боле́ю ли я.','Sie fragt immer, ob ich gut esse und ob ich nicht krank bin.'],['Я расска́зываю ей о рабо́те, а она́ мне – о сосе́дях и о са́де.','Ich erzähle ihr von der Arbeit und sie mir von den Nachbarn und vom Garten.'],['В про́шлый раз она́ сказа́ла, что мой ру́сский стал лу́чше.','Letztes Mal sagte sie, dass mein Russisch besser geworden ist.'],['Мне бы́ло о́чень прия́тно э́то услы́шать.','Es hat mich sehr gefreut, das zu hören.'],['Ле́том я хочу́ пое́хать к ней в го́сти.','Im Sommer möchte ich sie besuchen.']],
+q:[['Wann ruft er Oma an?',['Jeden Sonntag','Jeden Tag','Einmal im Monat']],['Was sagte Oma letztes Mal?',['Sein Russisch ist besser geworden','Sie ist krank','Sie zieht um']],['Was plant er für den Sommer?',['Oma besuchen','Umziehen','Einen Sprachkurs machen']]]},
+{id:'ng',lv:'B1',t:'Но́вый год',s:[['Для на́шей семьи́ Но́вый год – са́мый ва́жный пра́здник.','Für unsere Familie ist Neujahr das wichtigste Fest.'],['Уже́ с утра́ ма́ма гото́вит сала́т оливье́ и селёдку под шу́бой.','Schon ab dem Morgen macht Mama Olivier-Salat und Hering im Pelzmantel.'],['Па́па ста́вит ёлку, а я помога́ю её украша́ть.','Papa stellt den Tannenbaum auf, und ich helfe beim Schmücken.'],['Ве́чером приезжа́ют го́сти, и мы сади́мся за стол.','Abends kommen Gäste, und wir setzen uns an den Tisch.'],['В по́лночь все слу́шают бой кура́нтов и зага́дывают жела́ние.','Um Mitternacht hören alle den Glockenschlag der Kremluhr und wünschen sich etwas.'],['Пото́м мы выхо́дим на у́лицу смотре́ть салю́т.','Dann gehen wir nach draußen, um das Feuerwerk anzuschauen.'],['Спать мы ложи́мся то́лько под у́тро.','Schlafen gehen wir erst gegen Morgen.']],
+q:[['Welches Fest ist für die Familie am wichtigsten?',['Neujahr','Weihnachten','Ostern']],['Was macht der Erzähler beim Tannenbaum?',['Er hilft beim Schmücken','Er stellt ihn auf','Er kauft ihn']],['Was passiert um Mitternacht?',['Alle wünschen sich etwas beim Glockenschlag','Alle gehen schlafen','Die Gäste fahren nach Hause']]]}];
+
+/* ---------- Umschrift ---------- */
+const TR={а:'a',б:'b',в:'w',г:'g',д:'d',е:'e',ё:'jo',ж:'sh',з:'s',и:'i',й:'j',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'ch',ц:'z',ч:'tsch',ш:'sch',щ:'schtsch',ъ:'',ы:'y',ь:'',э:'e',ю:'ju',я:'ja'};
+const VOW='аеёиоуыэюяьъ';
+function tr(s){const a=Array.from(s);let o='',prev='';for(let i=0;i<a.length;i++){const ch=a[i];if(ch==='́'){o+=ch;continue}const lo=ch.toLowerCase();let m=TR[lo];if(m===undefined){o+=ch;prev='';continue}
+if(lo==='е'&&(!prev||VOW.includes(prev)))m='je';
+if(lo==='с'&&prev&&VOW.includes(prev)){let j=i+1;while(a[j]==='́')j++;if(a[j]&&'аеёиоуыэюя'.includes(a[j].toLowerCase()))m='ss'}
+if(ch!==lo&&m)m=m[0].toUpperCase()+m.slice(1);o+=m;prev=lo}return o.normalize('NFC')}
+
+/* ---------- Zustand ---------- */
+const DEF=()=>({v:2,ts:0,set:{goal:30,newDay:10,dir:'de',stress:true,tr:true,rate:0.85,hand:'print',lvl:'B',aiq:'quick',auto:true},les:[],cards:{},sen:{},days:{},xp:0,st:{last:'',n:0},custom:[],gram:{},read:{}});
+function merge(d){const b=DEF();if(!d||typeof d!=='object')return b;const r=Object.assign(b,d,{set:Object.assign(DEF().set,d.set||{}),st:Object.assign(DEF().st,d.st||{})});if(!Array.isArray(r.les))r.les=[];if(!Array.isArray(r.custom))r.custom=[];for(const k of['cards','sen','days','gram','read'])if(!r[k]||typeof r[k]!=='object')r[k]={};return r}
+let ST;try{ST=merge(JSON.parse(localStorage.getItem(LS)||'null'))}catch(e){ST=DEF()}
+function day(){const t=today();const d=ST.days[t]||(ST.days[t]={sec:0,xp:0,nw:0,rev:0,sen:0,ai:0,gr:0});if(d.ai==null)d.ai=0;if(d.gr==null)d.gr=0;return d}
+function rebuildCustom(){for(let i=CARDS.length-1;i>=0;i--)if(CARDS[i].cat==='eigen'){delete CM[CARDS[i].id];CARDS.splice(i,1)}for(const c of ST.custom)if(c&&c.id&&c.ru){const x={id:String(c.id),ru:String(c.ru),de:String(c.de||''),cat:'eigen'};CARDS.push(x);CM[x.id]=x}}
+function touch(){const t=today();if(ST.st.last===t)return;ST.st.n=ST.st.last===yest()?ST.st.n+1:1;ST.st.last=t}
+const streak=()=>(ST.st.last===today()||ST.st.last===yest())?ST.st.n:0;
+let dref=null,wt=null,writing=false,again=false,sync='lokal';
+function save(){ST.ts=Date.now();const ks=Object.keys(ST.days).sort();while(ks.length>60)delete ST.days[ks.shift()];try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}if(dref){clearTimeout(wt);wt=setTimeout(push,1200)}}
+async function push(){if(!dref)return;if(writing){again=true;return}writing=true;try{await dref.set(JSON.parse(JSON.stringify(ST)))}catch(e){const c=e&&e.code;if(c==='unavailable'){again=true}else{dref=null;sync='lokal'}}writing=false;if(again&&dref){again=false;setTimeout(push,1500)}}
+const cu=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+
+/* ---------- Sprache ---------- */
+let tts=null;cu('tts').then(t=>{tts=t});
+const SPK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function webSay(x){try{const u=new SpeechSynthesisUtterance(x);u.lang='ru-RU';u.rate=ST.set.rate;const v=speechSynthesis.getVoices().find(v=>/^ru/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Vorlesen ist hier leider nicht verfügbar.')}}
+function say(t){const x=plain(t).replace(/…/g,'').trim();if(!x)return;if(tts){tts.speak(x,{language:'ru',rate:ST.set.rate}).catch(e=>{const c=e&&e.code;if(c==='not_granted'||c==='capability_disabled'||c==='capability_removed'){tts=null;webSay(x)}});return}webSay(x)}
+
+/* ---------- Hilfen ---------- */
+const disp=t=>esc(ST.set.stress?t:plain(t));
+const trH=t=>ST.set.tr?`<div class="tr">${esc(tr(ST.set.stress?t:plain(t)))}</div>`:'';
+const spkB=(t,cls='ic')=>`<button class="${cls}" data-act="say" data-t="${esc(t)}" aria-label="Anhören">${SPK}</button>`;
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)}
+function mkOpts(c,pool){const seen=new Set([plain(c)]);const o=[];for(const p of shuffle(pool.slice())){const k=plain(p);if(seen.has(k))continue;seen.add(k);o.push(p);if(o.length===3)break}o.push(c);return shuffle(o)}
+const dueCount=()=>{const n=Date.now();return Object.keys(ST.cards).filter(id=>CM[id]&&ST.cards[id].due<=n).length};
+const nextLesson=()=>G.findIndex((_,i)=>!ST.les.includes(i));
+const norm=x=>plain(x).toLowerCase().replace(/[.,?!]/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- Sitzungen ---------- */
+let sess=null,pad=null;
+function start(kind,q,extra){if(!q.length)return false;q.push({t:'done'});sess=Object.assign({kind,q,i:0,xp:0,last:Date.now(),fin:false},extra||{});render();window.scrollTo(0,0);return true}
+const cur=()=>sess.q[sess.i];
+function tick(){const n=Date.now();day().sec+=Math.min(n-sess.last,90000)/1000;sess.last=n;touch()}
+function xp(n){ST.xp+=n;day().xp+=n;sess.xp+=n}
+function next(noTick){if(!noTick)tick();sess.i++;if(cur().t==='done'&&!sess.fin){sess.fin=true;if(sess.kind==='les'&&!ST.les.includes(sess.gi)){ST.les.push(sess.gi);xp(30)}
+if(sess.kind==='gram'){day().gr++;if(!sess.ai){const g=ST.gram[sess.mi]||{};if(!g.d)xp(20);ST.gram[sess.mi]={d:1,b:Math.max(g.b||0,sess.score)}}}
+if(sess.kind==='read'){day().gr++;if(sess.rid&&!ST.read[sess.rid]){ST.read[sess.rid]=1;xp(20)}}}save();render();window.scrollTo(0,0)}
+function requeue(s){if(s.re)return;const c=s.t==='tiles'?Object.assign(mkTiles(s.si),{re:true}):Object.assign({},s,{ans:null,re:true});sess.q.splice(sess.q.length-1,0,c)}
+function buildLesson(gi){const g=G[gi],steps=[];for(const ch of g.l)steps.push({t:'intro',ch},{t:'draw',ch});
+const known=G.slice(0,gi+1).flatMap(x=>x.w);const qs=[];
+for(const w of shuffle(g.w.slice()).slice(0,8))qs.push({t:'mc',kind:'read',w,opts:mkOpts(w[1],known.map(x=>x[1]))});
+for(const w of shuffle(g.w.slice()).slice(0,3))qs.push({t:'mc',kind:'hear',w,opts:mkOpts(w[0],known.map(x=>x[0]))});
+const learned=G.slice(0,gi+1).flatMap(x=>[...x.l]).filter(c=>LET[c].s[0]!=='(');
+for(const ch of g.l)if(LET[ch].s[0]!=='(')qs.push({t:'mc',kind:'snd',ch,opts:mkOpts(ch,learned)});
+return steps.concat(shuffle(qs))}
+const fl=(id,nw)=>({t:'flash',id,nw,dir:(!nw&&ST.set.dir==='mix'&&Math.random()<.5)?'ru':'de',shown:false});
+function startRev(){const n=Date.now();const ids=Object.keys(ST.cards).filter(id=>CM[id]&&ST.cards[id].due<=n).sort((a,b)=>ST.cards[a].due-ST.cards[b].due).slice(0,60);if(!start('rev',ids.map(id=>fl(id,false))))toast('Gerade ist nichts fällig. Lerne neue Wörter oder bau Sätze.')}
+function startNew(extra){const left=Math.max(0,ST.set.newDay-day().nw);const ids=CARDS.filter(c=>!ST.cards[c.id]).slice(0,extra?5:left).map(c=>c.id);if(!start('new',ids.map(id=>fl(id,true))))toast(left||extra?'Du hast schon alle Wörter im Training.':'Tagesziel für neue Wörter erreicht. Über „5 extra“ geht noch mehr.')}
+function toks(s){const t=s.replace(/[.,?!]/g,'').split(/\s+/).filter(Boolean);t[0]=t[0].charAt(0).toLowerCase()+t[0].slice(1);return t}
+function mkTiles(i){const s=SEN[i];return{t:'tiles',si:i,tiles:shuffle([...toks(s[1]),...s[2]].map(w=>({w,used:false}))),ans:[],res:null}}
+function startSen(){const p=SEN.map((s,i)=>{const r=ST.sen[i]||{};return{i,w:(r.ok||0)-(r.bad||0)+Math.random()*1.5}}).sort((a,b)=>a.w-b.w).slice(0,8);start('sen',p.map(x=>mkTiles(x.i)))}
+function grade(id,q){const n=Date.now();const c=ST.cards[id]||{iv:0,ef:2.5,reps:0,lap:0,due:n};
+if(q===0){c.reps=0;c.lap++;c.ef=Math.max(1.3,c.ef-.2);c.iv=0;c.due=n+6e5}
+else{let iv;if(c.reps===0)iv=[0,1,1,3][q];else if(c.reps===1)iv=[0,2,3,6][q];else iv=Math.max(c.iv+1,Math.round(c.iv*(q===1?1.2:q===2?c.ef:c.ef*1.3)));if(q===1)c.ef=Math.max(1.3,c.ef-.15);if(q===3)c.ef+=.15;c.iv=iv;c.reps++;c.due=n+iv*864e5-36e5}
+ST.cards[id]=c}
+
+/* ---------- Ansichten ---------- */
+const CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+function chips(){return `<span class="chip" title="Tage in Folge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--red)" d="M12 2c1.2 3.4 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.8 1.6-4.4 2.7-5.5.3 1.7 1.1 2.8 2.2 3.3 0-3.3-.6-6 .6-8.8z"/></svg>${streak()}</span><span class="chip" title="Erfahrungspunkte"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--blue)" d="m12 2.5 2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>${ST.xp} XP</span>`}
+function vHome(){const d=day(),g=ST.set.goal,m=Math.floor(d.sec/60),p=Math.min(1,m/g),C=339.3,due=dueCount(),nl=nextLesson(),left=Math.max(0,ST.set.newDay-d.nw);
+const wk=[...Array(7)].map((_,i)=>{const dt=new Date();dt.setDate(dt.getDate()-6+i);const s=(ST.days[dk(dt)]||{}).sec||0;return`<span class="${i===6?'t':''}"><i class="${s>=g*60?'f2':s>0?'f1':''}"></i>${['So','Mo','Di','Mi','Do','Fr','Sa'][dt.getDay()]}</span>`}).join('');
+const it=[{a:'rev',t:'Wiederholen',s:due?`${due} ${due===1?'Karte':'Karten'} fällig`:(Object.keys(ST.cards).length?'Nichts fällig – alles wiederholt':'Startet, sobald du Wörter gelernt hast'),dn:!due&&d.rev>0}];
+if(nl>=0)it.push({a:'les',k:nl,t:`Alphabet · Lektion ${nl+1}`,s:`${G[nl].t} · ${[...G[nl].l].join(' ')}`,dn:false});
+it.push({a:'new',t:'Neue Wörter',s:left?`${left} neue Wörter für heute`:'Für heute geschafft',dn:!left});
+it.push({a:'sen',t:'Sätze bauen',s:`${Math.min(d.sen,8)} von 8 Sätzen richtig`,dn:d.sen>=8});
+{const nd=GR.findIndex((_,i)=>!(ST.gram[i]&&ST.gram[i].d));it.push({a:'go',k:'ueben',m:'gram',t:'Grammatik oder Lesen',s:nd>=0?`Als Nächstes: ${GR[nd].t}`:'Alle Module geschafft – weiter mit KI-Übungen oder Texten',dn:d.gr>=1})}
+it.push({a:'go',k:'tutor',t:'Frei sprechen mit dem Tutor',s:`${Math.min(d.ai,5)} von 5 Nachrichten oder Sätzen`,dn:d.ai>=5});
+return `<h1>${m>=g?'Tagesziel geschafft!':'Приве́т! Weiter geht’s.'}</h1>
+<div class="hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--soft)" stroke-width="11"/><circle cx="60" cy="60" r="54" fill="none" stroke="${p>=1?'var(--ok)':'var(--blue)'}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-p)).toFixed(1)}"/></svg><b>${m}<small>von ${g} Min</small></b></div>
+<div><p style="margin:0"><b>${streak()} ${streak()===1?'Tag':'Tage'} in Folge</b><br><span class="mute small">${d.xp} XP heute · ${Object.keys(ST.cards).length} Wörter im Training</span></p><div class="wk">${wk}</div></div></div>
+<h2>Heute dran</h2><div class="todo">${it.map((x,i)=>`<button class="task${x.dn?' dn':''}" data-act="${x.a}"${x.k!=null?` data-k="${x.k}"`:''}${x.m?` data-m="${x.m}"`:''}><span class="n">${x.dn?CHECK:i+1}</span><span><b>${esc(x.t)}</b><span class="s">${esc(x.s)}</span></span><span aria-hidden="true">›</span></button>`).join('')}</div>
+<p class="mute small" style="margin-top:16px">Tipp: Sprich jede Antwort laut aus, bevor du sie prüfst. Sprechen lernst du nur durch Sprechen.</p>`}
+function vAbc(){const nl=nextLesson();const done=new Set(G.filter((_,i)=>ST.les.includes(i)).flatMap(g=>[...g.l]));
+return `<h1>Das Alphabet</h1><p class="mute">33 Buchstaben in 7 Lektionen. Gelesen wird immer mit Wörtern, die du vom Hören schon kennst.</p>
+${G.map((g,i)=>{const f=ST.les.includes(i);return`<button class="les${f?' fin':''}${i===nl?' nx':''}" data-act="les" data-k="${i}"><span class="lt ru">${[...g.l].map(c=>c+LET[c].lo).join(' ')}</span><span><b>Lektion ${i+1}: ${esc(g.t)}</b><span class="ld">${esc(g.d)}</span></span><span class="st">${f?CHECK+' Nochmal':'Start ›'}</span></button>`}).join('')}
+<h2>Alle Buchstaben</h2><p class="mute small">Tippen zum Anhören. Blau = schon gelernt.</p><div class="abc">${[...ABC].map(c=>`<button class="${done.has(c)?'on':''}" data-act="letter" data-k="${c}">${c}${LET[c].lo}<small>${esc(LET[c].s)}</small></button>`).join('')}</div>`}
+function vWords(){const d=day(),due=dueCount(),left=Math.max(0,ST.set.newDay-d.nw),ids=Object.keys(ST.cards).filter(id=>CM[id]),fest=ids.filter(id=>ST.cards[id].iv>=21).length;
+return `<h1>Wörter & Wendungen</h1><p class="mute">Alltag und Smalltalk. Abgefragt wird ${ST.set.dir==='de'?'von Deutsch nach Russisch, denn Sprechen ist dein Ziel':'gemischt in beide Richtungen'}.</p>
+<div class="stat"><div><b>${due}</b><span>fällig</span></div><div><b>${ids.length}</b><span>von ${CARDS.length} im Training</span></div><div><b>${fest}</b><span>sitzen fest</span></div></div>
+<div class="row"><button class="btn pri" data-act="rev" ${due?'':'disabled'}>Wiederholen (${due})</button><button class="btn" data-act="new">Neue lernen (${left})</button></div>
+<div class="row" style="margin-top:10px"><button class="btn" data-act="new" data-k="x">+5 extra</button></div>
+<h2>Themen</h2>${Object.entries(V).filter(([k])=>k!=='eigen'||ST.custom.length).map(([k,v])=>{const n=k==='eigen'?ST.custom.length:v.c.length,l=k==='eigen'?n:v.c.filter((_,i)=>ST.cards[k+'-'+i]).length;return`<div class="cat"><b>${esc(v.t)}</b><span class="mute small">${l}/${n}</span><div class="bar"><i style="width:${Math.round(l/n*100)}%"></i></div></div>`}).join('')}`}
+function vSen(){const good=SEN.filter((_,i)=>{const r=ST.sen[i];return r&&r.ok>=2&&r.ok>r.bad}).length;
+return `<h1>Sätze bauen</h1><p class="mute">Du siehst einen deutschen Satz und setzt ihn aus russischen Bausteinen zusammen. Achtung: Unter den Bausteinen sind Fallen mit falschen Endungen. Danach sprichst du den Satz laut nach.</p>
+<div class="stat"><div><b>${Math.min(day().sen,8)}/8</b><span>heute richtig</span></div><div><b>${good}</b><span>von ${SEN.length} sicher</span></div><div><b>8</b><span>Sätze pro Runde</span></div></div>
+<button class="btn pri wide" data-act="sen">Runde starten</button>
+<h2>Alle Sätze</h2><ul class="slist">${SEN.map((s,i)=>{const r=ST.sen[i];return`<li><i>${r&&r.ok>=2&&r.ok>r.bad?'✓':''}</i><span>${esc(s[0])}</span></li>`}).join('')}</ul>`}
+function seg(k,opts){return `<div class="seg">${opts.map(([v,l])=>`<button data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${String(ST.set[k])===String(v)}">${esc(l)}</button>`).join('')}</div>`}
+let desk=null,inst=false;
+function vSet(){return `<h1>Einstellungen</h1>
+<div class="set"><b>Tagesziel</b>${seg('goal',[[10,'10 Min'],[20,'20 Min'],[30,'30 Min'],[45,'45 Min'],[60,'60 Min']])}</div>
+<div class="set"><b>Neue Wörter pro Tag</b>${seg('newDay',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}</div>
+<div class="set"><b>Abfragerichtung</b>${seg('dir',[['de','Deutsch → Russisch'],['mix','Gemischt']])}</div>
+<div class="set"><b>Betonungszeichen (á)</b>${seg('stress',[['true','An'],['false','Aus']])}<p class="mute small" style="margin:6px 0 0">Zeigt, welche Silbe betont wird. Später ausschalten – echte Texte haben keine.</p></div>
+<div class="set"><b>Lesehilfe (lateinische Umschrift)</b>${seg('tr',[['true','An'],['false','Aus']])}<p class="mute small" style="margin:6px 0 0">Schalte sie aus, sobald du das Alphabet kannst.</p></div>
+<div class="set"><b>Sprechtempo</b>${seg('rate',[[0.7,'Langsam'],[0.85,'Mittel'],[1,'Normal']])}</div>
+<div class="set"><b>Nachzeichnen in</b>${seg('hand',[['print','Druckschrift'],['hand','Schreibschrift']])}</div>
+<div class="set"><b>Tutor: dein Niveau beim Sprechen</b>${seg('lvl',[['A','Einfach'],['B','Mittel'],['C','Fortgeschritten']])}<p class="mute small" style="margin:6px 0 0">Bestimmt, wie schwer die Antworten und Übungssätze des Tutors sind.</p></div>
+<div class="set"><b>Tutor im Gespräch</b>${seg('aiq',[['quick','Schnell'],['default','Gründlich']])}<p class="mute small" style="margin:6px 0 0">„Gründlich“ korrigiert genauer, antwortet aber langsamer. Der Satz-Check ist immer gründlich.</p></div>
+<div class="set"><b>Tutor-Antworten vorlesen</b>${seg('auto',[['true','Automatisch'],['false','Nur auf Tippen']])}</div>
+<div class="set"><b>Speicherung</b><p class="mute small" style="margin:0">${sync==='konto'?'Dein Fortschritt wird in deinem Claude-Konto gespeichert und ist auf iPhone und Mac gleich.':sync==='offline'?'Das Konto ist gerade nicht erreichbar. Gespeichert wird vorerst nur auf diesem Gerät.':'Gespeichert wird nur auf diesem Gerät.'}</p>${inst?'<button class="btn" data-act="install" style="margin-top:10px">Als App auf dem Mac installieren</button>':''}</div>
+<div class="set"><b>Fortschritt übertragen</b><p class="mute small" style="margin:0 0 8px">Die App auf dem Home-Bildschirm und die Claude-Version speichern getrennt. Code kopieren und in der anderen Version einfügen, dann ist dein Stand dort auch.</p><div class="row"><button class="btn" data-act="exp">Code kopieren</button>${INCLAUDE()?'':`<a class="btn" href="${CLAUDE_URL}">Claude-Version öffnen</a>`}</div><textarea id="imp" rows="2" placeholder="Code aus der anderen Version hier einfügen …" style="margin-top:10px;font:14px/1.4 ui-monospace,monospace"></textarea><button class="btn" data-act="imp" style="margin-top:8px">Code übernehmen</button></div>
+<div class="set" style="border:0"><button class="btn" data-act="reset" style="color:var(--red)">Fortschritt zurücksetzen</button></div>`}
+/* ---------- Tutor (Version 2) ---------- */
+const LVL={A:'Anfänger – sehr einfache, kurze Sätze (A1–A2)',B:'Mittel – einfache Alltagssprache (A2–B1)',C:'Fortgeschritten – natürliche Umgangssprache (B1–B2)'};
+const SCN=[
+{k:'tag',t:'Wie war dein Tag?',s:'Abends mit Papa',role:'mein Vater, der mich abends fragt, wie mein Tag war. Warm, alltäglich, mit Interesse an Details'},
+{k:'essen',t:'Am Esstisch',s:'Mit Mama beim Essen',role:'meine Mutter beim Abendessen. Ihr redet über das Essen, Kochen, Einkaufen und Pläne für die Woche'},
+{k:'oma',t:'Anruf bei Oma',s:'Sie freut sich und fragt viel',role:'meine Oma am Telefon, die sich sehr freut, von mir zu hören, und viele Fragen stellt'},
+{k:'we',t:'Wochenende planen',s:'Mit einem Freund',role:'ein russischsprachiger Freund in meinem Alter, der wissen will, was ich am Wochenende mache, und Vorschläge macht'},
+{k:'job',t:'Von der Arbeit erzählen',s:'Ein neugieriger Onkel',role:'ein Onkel, der neugierig nach meiner Arbeit und Ausbildung fragt'},
+{k:'frei',t:'Freies Gespräch',s:'Du wählst das Thema',role:'ein freundlicher Gesprächspartner. Frag mich zuerst, worüber ich reden möchte'}];
+const TOP=[{k:'alltag',t:'Alltag & Familie',p:'Alltag zu Hause und mit der Familie'},{k:'essen',t:'Essen',p:'Essen, Kochen und Einkaufen'},{k:'arbeit',t:'Arbeit',p:'Arbeit, Ausbildung und Kollegen'},{k:'freizeit',t:'Freizeit',p:'Wochenende, Hobbys und Pläne'},{k:'gefuehle',t:'Gefühle',p:'Gefühle, Meinungen und Wünsche'},{k:'mix',t:'Gemischt',p:'gemischte Alltagsthemen'}];
+const MIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const KB=['йцукенгшщзхъ','фывапролджэ','ячсмитьбюё'];
+const T={mode:'chat',chat:null,busy:false,err:'',draft:'',kb:false,dst:'idle',last:0,ctl:null,ck:{list:shuffle(SEN.map(s=>({de:s[0],h:''}))).slice(0,6),i:0,res:null,free:false,topic:'alltag',loading:false,showH:false}};
+let sampleFn=null,sampleOk=null,dict=null;
+cu('sample').then(s=>{sampleFn=s;sampleOk=!!s;if(!sess&&route()==='tutor')render()});
+cu('dictation').then(d=>{if(!d)return;dict=d;try{d.onFinal(({text})=>{T.draft=(T.draft+text).replace(/^\s+/,'');const ta=$('#ta');if(ta)ta.value=T.draft});d.onPartial(({text})=>{const p=$('#partial');if(p)p.textContent=text});d.onState(({state,reason})=>{T.dst=state;const m=$('#mic');if(m)m.classList.toggle('on',state!=='idle');if(state==='idle'){const p=$('#partial');if(p)p.textContent='';if(reason==='not_granted'||reason==='unavailable'){dict=null;if(!sess&&route()==='tutor')render()}}})}catch(e){dict=null}if(!sess&&route()==='tutor')render()});
+function tTick(){const n=Date.now();day().sec+=(T.last?Math.min(n-T.last,180000):30000)/1000;T.last=n;touch()}
+function xpT(n){ST.xp+=n;day().xp+=n}
+function aiErr(e){const c=e&&e.code;if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){sampleOk=false;return''}
+return({cancelled:'',rate_limited:'Gerade zu viele Anfragen oder dein Nutzungslimit ist erreicht. Versuch es später nochmal.',session_expired:'Bitte melde dich bei Claude neu an.',refused:'Darauf gab es keine Antwort. Formuliere es bitte anders.'})[c]??'Die Antwort kam nicht sauber an. Tipp einfach nochmal.'}
+const cleanW=w=>Array.isArray(w)?w.filter(x=>x&&x.ru).slice(0,3).map(x=>({ru:String(x.ru),de:String(x.de||'')})):[];
+const hasCustom=ru=>ST.custom.some(c=>norm(c.ru)===norm(ru));
+const wordsHtml=ws=>ws&&ws.length?`<div class="mt">${ws.map(w=>{const on=hasCustom(w.ru);return`<button class="mini wchip${on?' on':''}" data-act="addw" data-ru="${esc(w.ru)}" data-de="${esc(w.de)}" ${on?'disabled':''}>${on?'✓':'+'} <span class="ru">${disp(w.ru)}</span> – ${esc(w.de)}</button>`}).join('')}</div>`:'';
+function chatRules(sc){return `Wir üben Russisch im Gespräch. Du spielst: ${sc.role}. Ich bin Herkunftssprecher: Ich verstehe fast alles, spreche aber unsicher und lerne gerade lesen und schreiben. Mein Niveau beim Sprechen: ${LVL[ST.set.lvl]||LVL.B}.
+Regeln:
+- Antworte auf Russisch in 1 bis 3 kurzen, natürlichen Alltagssätzen passend zu meinem Niveau und stell meistens eine Rückfrage, damit das Gespräch weiterläuft. Duze mich.
+- Setze Betonungszeichen (Akut, z. B. приве́т, хорошо́) auf alle mehrsilbigen Wörter. Keine Emojis.
+- Ich schreibe kyrillisch, in lateinischer Umschrift oder auch mal ein deutsches Wort, wenn mir das russische fehlt. Dann benutze das passende russische Wort in deiner Antwort.
+- Antworte IMMER nur mit einem JSON-Objekt, ohne weiteren Text:
+{"antwort":"deine Antwort auf Russisch","deutsch":"deutsche Übersetzung deiner Antwort","korrektur":null,"woerter":[]}
+- "korrektur": nur wenn meine letzte Nachricht echte Fehler hatte (Grammatik, Endungen, Verbform, Wortwahl, deutsche Wörter): {"korrigiert":"meine Nachricht korrekt auf Russisch mit Betonungszeichen","erklaerung":"kurz und freundlich auf Deutsch, welche Regel"}. Reine Tippfehler in lateinischer Umschrift zählen nicht. Sonst null.
+- "woerter": bis zu 3 Wörter, die mir gefehlt haben oder die ich falsch hatte, als [{"ru":"Wort mit Betonung","de":"Bedeutung"}], sonst [].`}
+async function chatCall(){const c=T.chat;if(!c||!sampleFn)return;T.busy=true;T.err='';render();scrollEnd();const ctl=T.ctl=new AbortController();
+const first={role:'user',content:chatRules(SCN.find(s=>s.k===c.sc)||SCN[5])+'\n\nBeginne du das Gespräch: eine kurze Begrüßung und eine Frage.'};
+try{const a=await sampleFn.json([first,...c.turns.slice(-16)],{modelTier:ST.set.aiq==='default'?'default':'quick',cache:false,signal:ctl.signal});
+const ans=a&&typeof a==='object'?String(a.antwort||'').trim():'';if(!ans)throw{code:'invalid_json'};
+c.turns.push({role:'assistant',content:JSON.stringify({antwort:ans,deutsch:String(a.deutsch||'')})});
+const me=[...c.msgs].reverse().find(m=>m.who==='me');if(me&&!me.checked){me.checked=true;if(a.korrektur&&a.korrektur.korrigiert)me.corr={ru:String(a.korrektur.korrigiert),why:String(a.korrektur.erklaerung||'')}}
+c.msgs.push({who:'ai',ru:ans,de:String(a.deutsch||''),words:cleanW(a.woerter),showDe:false});if(ST.set.auto)say(ans)}
+catch(e){T.err=aiErr(e)}finally{if(T.ctl===ctl)T.ctl=null;T.busy=false;save();if(!sess&&route()==='tutor'){render();scrollEnd()}}}
+async function ckGen(){const k=T.ck;if(!sampleFn)return;k.loading=true;T.err='';render();const tp=TOP.find(t=>t.k===k.topic)||TOP[0];
+try{const r=await sampleFn.json(`Erstelle 6 deutsche Sätze, die ein Herkunftssprecher ins Russische übersetzen soll. Er versteht fast alles, spricht aber unsicher. Niveau: ${LVL[ST.set.lvl]||LVL.B}. Thema: ${tp.p}. Alltagssprache, wie man mit Familie und Freunden spricht. Mische Gegenwart, Vergangenheit, Zukunft, Fragen und verschiedene Fälle. Antworte nur mit einem JSON-Array: [{"de":"Satz auf Deutsch","hinweis":"ein hilfreiches russisches Wort mit Betonungszeichen und Bedeutung, z. B. вчера́ = gestern"}]`,{modelTier:'quick',cache:false});
+const l=(Array.isArray(r)?r:[]).filter(x=>x&&x.de).slice(0,8).map(x=>({de:String(x.de),h:String(x.hinweis||'')}));if(!l.length)throw{code:'invalid_json'};Object.assign(k,{list:l,i:0,res:null,free:false,showH:false});T.draft=''}
+catch(e){T.err=aiErr(e)}finally{k.loading=false;if(!sess&&route()==='tutor')render()}}
+async function ckCheck(){const k=T.ck,txt=T.draft.trim();if(!txt||T.busy||!sampleFn)return;const task=k.free?null:k.list[k.i];T.busy=true;T.err='';tTick();render();
+const p=`Du bist ein geduldiger, genauer Russischlehrer. Dein Schüler ist Herkunftssprecher: Er versteht fast alles, spricht unsicher und lernt gerade lesen und schreiben. Niveau: ${LVL[ST.set.lvl]||LVL.B}.
+${task?`Aufgabe: Er soll diesen deutschen Satz ins Russische übersetzen: "${task.de}"`:'Er hat einen eigenen russischen Satz geschrieben und möchte wissen, ob er stimmt.'}
+Seine Antwort (kyrillisch oder in lateinischer Umschrift, Tippfehler möglich): "${txt}"
+Antworte nur mit JSON:
+{"ok":true,"korrigiert":"seine Antwort grammatisch korrekt in Kyrillisch, so nah wie möglich an seiner Version, mit Betonungszeichen","natuerlich":"wie ein Muttersprachler es im Alltag sagen würde, mit Betonungszeichen","fehler":[{"falsch":"…","richtig":"…","warum":"kurze Erklärung auf Deutsch mit Regel, z. B. Fall, Aspekt, Verbform"}],"lob":"ein kurzer, ehrlicher, ermutigender Satz auf Deutsch","woerter":[{"ru":"Wort mit Betonung","de":"Bedeutung"}]}
+Regeln: "ok" ist true, wenn die Antwort grammatisch korrekt ist und ${task?'den deutschen Satz sinngemäß trifft':'natürlich klingt'}. Andere korrekte Wortstellungen oder Synonyme sind auch richtig. Tippfehler in lateinischer Umschrift sind keine Fehler. "fehler" ist leer, wenn alles stimmt. "woerter": 0 bis 3 Wörter, die ihm gefehlt haben oder falsch waren. Betonungszeichen als Akut (z. B. сего́дня).`;
+try{const r=await sampleFn.json(p,{cache:false});if(!r||typeof r!=='object'||!r.korrigiert)throw{code:'invalid_json'};
+k.res={me:txt,ok:!!r.ok,kor:String(r.korrigiert),nat:String(r.natuerlich||''),f:Array.isArray(r.fehler)?r.fehler.filter(x=>x&&(x.falsch||x.richtig)).map(x=>({a:String(x.falsch||''),b:String(x.richtig||''),w:String(x.warum||'')})):[],lob:String(r.lob||''),words:cleanW(r.woerter)};
+xpT(k.res.ok?15:5);day().ai++;say(k.res.nat||k.res.kor)}
+catch(e){T.err=aiErr(e)}finally{T.busy=false;save();if(!sess&&route()==='tutor')render()}}
+const scrollEnd=()=>{if(T.mode==='chat')window.scrollTo(0,document.body.scrollHeight)};
+function composer(lbl,act,ph){return `<div class="inp"><textarea id="ta" rows="2" lang="ru" autocapitalize="sentences" placeholder="${esc(ph)}" ${T.busy?'disabled':''}>${esc(T.draft)}</textarea><button class="btn pri" data-act="${act}" ${T.busy?'disabled':''}>${lbl}</button></div>
+<div class="partial" id="partial"></div><div class="tools">${dict?`<button class="ic${T.dst!=='idle'?' on':''}" id="mic" data-act="mic" aria-label="Auf Russisch diktieren">${MIC}</button>`:''}<button class="mini" data-act="kbt">${T.kb?'Tastatur aus':'Кириллица'}</button>${dict?'<span class="mute small">Mikrofon: auf Russisch diktieren</span>':'<span class="mute small">Auf dem iPhone: russische Tastatur, dort diktierst du mit dem Mikrofon.</span>'}</div>
+${T.kb?`<div class="kb">${KB.map(r=>`<div>${[...r].map(c=>`<button data-act="key" data-k="${c}">${c}</button>`).join('')}</div>`).join('')}<div><button class="w" data-act="key" data-k=",">,</button><button class="w" data-act="key" data-k=" " style="flex:5 1 0">Leerzeichen</button><button class="w" data-act="key" data-k="?">?</button><button class="w" data-act="bs" aria-label="Zeichen löschen">⌫</button></div></div>`:''}`}
+const rline=(l,t)=>`<div class="fbr" style="margin-top:10px"><div><div class="small mute">${l}</div><div class="ru">${disp(t)}</div>${trH(t)}</div>${spkB(t)}</div>`;
+function vTutor(){let h='<h1>Tutor</h1>';
+if(sampleOk===false)return h+(INCLAUDE()?`<div class="card"><p><b>Der KI-Tutor ist hier gerade nicht verfügbar.</b></p><p class="mute small" style="margin:0">Er braucht deine Erlaubnis, dass die App Claude fragen darf. Alle anderen Bereiche funktionieren weiter.</p></div>`:`<div class="card"><p><b>Der Tutor läuft in Claude.</b></p><p class="mute small">Gespräche, Satz-Check, KI-Übungen und KI-Texte nutzen dein Claude-Konto. Deshalb öffnen sie sich in der Claude-Version der App.</p><a class="btn pri wide" href="${CLAUDE_URL}">Tutor in Claude öffnen</a></div>`);
+if(sampleOk===null)return h+'<p class="mute">Verbinde mit Claude …</p>';
+h+=`<p class="mute">Schreib oder sprich frei auf Russisch, auch in lateinischer Umschrift. Claude antwortet, korrigiert dich und erklärt die Fehler.</p>
+<div class="modes"><button data-act="tmode" data-k="chat" aria-pressed="${T.mode==='chat'}">Gespräch</button><button data-act="tmode" data-k="check" aria-pressed="${T.mode==='check'}">Satz-Check</button></div>`;
+const err=T.err?`<p class="err">${esc(T.err)}</p>`:'';
+if(T.mode==='chat'){const c=T.chat;
+if(!c)return h+`<p class="lbl">Wähl eine Situation</p><div class="scn">${SCN.map(s=>`<button data-act="chat" data-k="${s.k}"><b>${esc(s.t)}</b><span>${esc(s.s)}</span></button>`).join('')}</div><p class="mute small" style="margin-top:14px">Jede Antwort des Tutors kannst du anhören und übersetzen lassen. Fehlende Wörter speicherst du mit einem Tipp als Lernkarte.</p>`;
+const sc=SCN.find(s=>s.k===c.sc)||SCN[5];
+h+=`<div class="chead"><b>${esc(sc.t)}</b><button class="mini" data-act="chatend">Neues Gespräch</button></div><div class="chat">${c.msgs.map((m,i)=>m.who==='me'?`<div class="msg me"><div class="ru">${esc(m.text)}</div>${m.corr?`<div class="corr"><div class="small mute">Besser so:</div><div class="ru">${disp(m.corr.ru)}</div><div>${esc(m.corr.why)}</div><div class="mt">${spkB(m.corr.ru,'mini')}</div></div>`:m.checked?'<div class="okline">✓ Passt so</div>':''}</div>`
+:`<div class="msg ai"><div class="ru">${disp(m.ru)}</div>${trH(m.ru)}${m.showDe?`<div class="de">${esc(m.de)}</div>`:''}<div class="mt">${spkB(m.ru,'mini')}<button class="mini" data-act="tde" data-k="${i}">${m.showDe?'Deutsch aus':'Auf Deutsch'}</button></div>${wordsHtml(m.words)}</div>`).join('')}
+${T.busy?'<div class="msg ai think">Ду́маю … <button class="mini" data-act="stop">Abbrechen</button></div>':''}</div>${err}`;
+if(!T.busy&&T.err&&c.turns.length&&c.turns[c.turns.length-1].role==='user')h+='<p><button class="btn" data-act="retry">Nochmal senden</button></p>';
+return h+composer('Senden','send','Напиши́ … (oder lateinisch: privet)')}
+const k=T.ck,task=k.list[k.i];
+h+=`<div class="tseg seg">${TOP.map(t=>`<button data-act="topic" data-k="${t.k}" aria-pressed="${k.topic===t.k}">${esc(t.t)}</button>`).join('')}</div>
+<div class="row" style="margin-bottom:14px"><button class="btn" data-act="ckgen" ${k.loading?'disabled':''}>${k.loading?'Erstelle Sätze …':'Neue Sätze zum Thema'}</button><button class="btn" data-act="ckfree">${k.free?'Zurück zu Aufgaben':'Eigenen Satz prüfen'}</button></div>`;
+h+=`<div class="card task-card">${k.free?'<p class="lbl" style="margin:0">Schreib irgendeinen russischen Satz. Claude sagt dir, ob er stimmt und wie man ihn natürlicher sagt.</p>':`<p class="lbl">Übersetze ins Russische · ${k.i+1}/${k.list.length}</p><div class="fde" style="margin:0">${esc(task.de)}</div>${task.h?(k.showH?`<div class="hintt">Tipp: ${disp(task.h)}</div>`:'<button class="mini" data-act="hint" style="margin-top:8px">Tipp zeigen</button>'):''}`}</div>`;
+if(k.res){const r=k.res;h+=`<div class="fb ${r.ok?'ok':'bad'}"><b>${r.ok?'Richtig!':'Fast. Hier die Korrektur:'}</b><div class="small mute">Du: ${esc(r.me)}</div>${rline(r.ok?'Dein Satz':'Korrigiert',r.kor)}${r.nat&&norm(r.nat)!==norm(r.kor)?rline('So sagt man es meistens',r.nat):''}
+${r.f.length?`<ul class="flist">${r.f.map(x=>`<li>${x.a?`<s>${esc(x.a)}</s> → `:''}<b class="ru">${disp(x.b)}</b><br><span class="small">${esc(x.w)}</span></li>`).join('')}</ul>`:''}${r.lob?`<p class="small" style="margin:10px 0 0">${esc(r.lob)}</p>`:''}${wordsHtml(r.words)}</div>
+<div class="row"><button class="btn" data-act="ckretry">Nochmal versuchen</button><button class="btn pri" data-act="cknext">${k.free?'Neuer Satz':'Nächster Satz'}</button></div>${err}`;return h}
+return h+err+(T.busy?'<p class="mute">Prüfe deinen Satz … das dauert ein paar Sekunden.</p>':'')+composer('Prüfen','ckgo',k.free?'Мой брат рабо́тает …':'Deine Übersetzung …')}
+function addWord(ru,de){if(hasCustom(ru)){toast('Schon gespeichert.');return}const id='u-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);ST.custom.push({id,ru,de});ST.cards[id]={iv:0,ef:2.5,reps:0,lap:0,due:Date.now()};rebuildCustom();save();render();toast('Als Karte gespeichert. Sie kommt bei der nächsten Wiederholung.')}
+
+/* ---------- Üben: Grammatik & Lesen (Version 3) ---------- */
+const U={mode:'sen',busy:'',err:'',rtopic:'alltag'};
+const LVN={A:'Einfach',B:'Mittel',C:'Fortgeschritten'};
+const gapStep=it=>({t:'mc',kind:'gap',r:it[0],de:it[1],c:it[2][0],opts:shuffle(it[2].slice()),why:it[3]});
+function startGram(mi){const its=shuffle(GR[mi].x.slice());start('gram',[{t:'expl',m:mi},...its.map(gapStep)],{mi,score:0,n:its.length})}
+function startRead(x){start('read',[{t:'rtext',x,op:{},all:false},...x.q.map(q=>({t:'mc',kind:'q',q:q[0],c:q[1][0],opts:shuffle(q[1].slice())}))],{rid:x.id||null})}
+async function gramAI(mi){if(!sampleFn||U.busy)return;const m=GR[mi];U.busy='g'+mi;U.err='';render();
+try{const r=await sampleFn.json(`Erstelle 8 Lückentext-Übungen zum Russisch-Thema „${m.t}“ (${m.i}) für einen Herkunftssprecher. Niveau: ${LVL[ST.set.lvl]||LVL.B}. Natürliche Alltagssätze aus Familie, Arbeit und Freizeit, abwechslungsreich und nicht zu ähnlich. Jeder Satz hat genau eine Lücke, geschrieben als ___. Setze Betonungszeichen (Akut) auf mehrsilbige russische Wörter. Antworte nur mit einem JSON-Array: [{"satz":"Я звоню́ ___ ка́ждый день.","de":"Ich rufe Mama jeden Tag an.","optionen":["ма́ме","ма́му","ма́мы"],"warum":"kurze Erklärung auf Deutsch"}]. Die erste Option ist immer die richtige, die anderen sind typische Fehler. Die Optionen müssen verschieden sein, und nur eine darf richtig sein.`,{cache:false});
+const its=(Array.isArray(r)?r:[]).filter(x=>x&&typeof x.satz==='string'&&x.satz.split('___').length===2&&Array.isArray(x.optionen)).map(x=>[x.satz,String(x.de||''),[...new Set(x.optionen.map(String))].slice(0,4),String(x.warum||'')]).filter(x=>x[2].length>=2).slice(0,10);
+if(!its.length)throw{code:'invalid_json'};U.busy='';start('gram',its.map(gapStep),{mi,score:0,n:its.length,ai:true})}
+catch(e){U.err=aiErr(e)}finally{U.busy='';if(!sess)render()}}
+async function readAI(){if(!sampleFn||U.busy)return;U.busy='r';U.err='';render();const tp=TOP.find(t=>t.k===U.rtopic)||TOP[0];
+try{const r=await sampleFn.json(`Schreibe einen kurzen russischen Lesetext aus 6 bis 8 Sätzen für einen Herkunftssprecher, der gerade lesen lernt. Niveau: ${LVL[ST.set.lvl]||LVL.B}. Thema: ${tp.p}. Ich-Erzähler, alltagsnah, natürliche Sprache, gern mit Familie. Setze Betonungszeichen (Akut) auf alle mehrsilbigen Wörter. Antworte nur mit JSON: {"titel":"russischer Titel mit Betonung","saetze":[{"ru":"Satz","de":"deutsche Übersetzung"}],"fragen":[{"frage":"Verständnisfrage auf Deutsch","optionen":["richtige Antwort auf Deutsch","falsche Antwort","falsche Antwort"]}]}. Genau 3 Fragen, die erste Option ist jeweils die richtige.`,{cache:false});
+const s=r&&Array.isArray(r.saetze)?r.saetze.filter(z=>z&&z.ru).map(z=>[String(z.ru),String(z.de||'')]):[];if(!s.length)throw{code:'invalid_json'};
+const q=Array.isArray(r.fragen)?r.fragen.filter(f=>f&&f.frage&&Array.isArray(f.optionen)&&f.optionen.length>=2).slice(0,4).map(f=>[String(f.frage),[...new Set(f.optionen.map(String))]]):[];
+U.busy='';startRead({id:null,lv:'KI · '+(LVN[ST.set.lvl]||'Mittel'),t:String(r.titel||'Текст'),s,q})}
+catch(e){U.err=aiErr(e)}finally{U.busy='';if(!sess)render()}}
+function vUeben(){const ai=sampleFn&&sampleOk!==false,err=U.err?`<p class="err">${esc(U.err)}</p>`:'';
+let h=`<h1>Üben</h1><div class="modes m3">${[['sen','Sätze'],['gram','Grammatik'],['read','Lesen']].map(([k,l])=>`<button data-act="umode" data-k="${k}" aria-pressed="${U.mode===k}">${l}</button>`).join('')}</div>`;
+if(U.mode==='sen')return h+vSen().replace(/^<h1>[^<]*<\/h1>/,'');
+const noai=!ai&&sampleOk===false&&!INCLAUDE()?`<p class="mute small" style="margin-top:14px">Neue KI-Übungen und KI-Texte gibt es in der <a href="${CLAUDE_URL}">Claude-Version</a>.</p>`:'';
+if(U.mode==='gram'){const nd=GR.findIndex((_,i)=>!(ST.gram[i]&&ST.gram[i].d));
+return h+noai+`<p class="mute">Die zehn Themen, mit denen Herkunftssprecher am häufigsten kämpfen. Erst eine kurze Erklärung, dann 8 Lückensätze.${ai?' Danach erzeugt dir die KI beliebig viele neue Übungen.':''}</p>${err}`+GR.map((m,i)=>{const g=ST.gram[i],d=g&&g.d;return`<div class="gm"><button class="les${d?' fin':''}${i===nd?' nx':''}" data-act="gram" data-k="${i}"><span><b>${esc(m.t)}</b><span class="ld">${esc(m.lv)} · ${esc(m.i)}</span></span><span class="st">${d?CHECK+` ${g.b}/${m.x.length}`:'Start ›'}</span></button>${ai&&d?`<button class="mini" data-act="gramai" data-k="${i}" ${U.busy?'disabled':''}>${U.busy==='g'+i?'Erstelle Übungen …':'+ Neue Übungen mit KI'}</button>`:''}</div>`}).join('')}
+return h+noai+`<p class="mute">Kurze Texte mit Betonungszeichen. Lies laut, tipp einen Satz an, wenn du die Übersetzung brauchst, und beantworte danach die Fragen.</p>`+
+RT.map(x=>`<button class="les${ST.read[x.id]?' fin':''}" data-act="readt" data-k="${x.id}"><span class="lt ru rt">${disp(x.t)}</span><span><b>Niveau ${x.lv}</b><span class="ld">${esc(x.s[0][1])} …</span></span><span class="st">${ST.read[x.id]?CHECK+' Nochmal':'Lesen ›'}</span></button>`).join('')+
+(ai?`<h2>Neuer Text mit KI</h2><p class="mute small">Passend zu deinem Niveau (${LVN[ST.set.lvl]||'Mittel'}, änderbar unter Optionen). Thema:</p><div class="tseg seg">${TOP.map(t=>`<button data-act="rtopic" data-k="${t.k}" aria-pressed="${U.rtopic===t.k}">${esc(t.t)}</button>`).join('')}</div><button class="btn pri wide" data-act="readai" ${U.busy?'disabled':''}>${U.busy==='r'?'Schreibe Text … das dauert etwas':'Text erzeugen'}</button>${err}`:'')}
+
+const VIEWS={heute:vHome,alphabet:vAbc,woerter:vWords,ueben:vUeben,tutor:vTutor,einstellungen:vSet};
+
+function sIntro(s){const li=LET[s.ch],e=EX[s.ch];
+return `<p class="lbl"><span class="new">Neu</span>Buchstabe ${esc(s.ch)}</p><div class="letter"><div><span class="L">${s.ch}${li.lo}</span><small>Druckschrift</small></div><div><span class="C">${s.ch}${li.lo}</span><small>Schreibschrift</small></div></div>
+<p class="hint">${esc(li.h)}</p><div class="ex card"><div><div class="ru exw">${disp(e[0])}</div>${trH(e[0])}<div class="mute">${esc(e[1])}</div></div>${spkB(e[0])}</div>
+<button class="btn pri wide" data-act="next">Weiter</button>`}
+function sDraw(s){return `<p class="lbl">Schreib nach: ${s.ch} ${LET[s.ch].lo}</p><div class="pad" id="pad"><canvas id="cg"></canvas><canvas id="ci"></canvas></div>
+<div class="row"><button class="btn" data-act="ghost">${s.ghost===false?'Vorlage an':'Vorlage aus'}</button><button class="btn" data-act="clr">Löschen</button><button class="btn" data-act="hand">${ST.set.hand==='hand'?'Druckschrift':'Schreibschrift'}</button></div>
+<p class="mute small" style="margin:10px 0 14px">Mit dem Finger nachfahren. Danach die Vorlage ausblenden und frei schreiben.</p><button class="btn pri wide" data-act="next">Weiter</button>`}
+function sMC(s){const corr=corrOf(s),done=s.ans!=null,ok=done&&s.opts[s.ans]===corr;let h;
+if(s.kind==='gap'||s.kind==='q')return sGap(s,corr,done,ok);
+if(s.kind==='read')h=`<p class="lbl">Lies das Wort. Was bedeutet es?</p><div class="big ru">${disp(s.w[0])}</div>`;
+else if(s.kind==='hear')h=`<p class="lbl">Hör zu und tippe das richtige Wort an.</p><p>${spkB(s.w[0],'btn')}</p>`;
+else h=`<p class="lbl">Welcher Buchstabe klingt so?</p><div class="big">„${esc(LET[s.ch].s)}“</div>`;
+const lab=o=>s.kind==='snd'?esc(o+LET[o].lo):s.kind==='hear'?disp(o):esc(o);
+const opts=`<div class="opts">${s.opts.map((o,k)=>{let c='opt'+(s.kind==='read'?'':' ru');if(done){if(o===corr)c+=' ok';else if(k===s.ans)c+=' bad'}return`<button class="${c}" data-act="mc" data-k="${k}" ${done?'disabled':''}>${lab(o)}</button>`}).join('')}</div>`;
+let fb='';if(done){const body=s.kind==='snd'?`<div class="fbr"><div><span class="ru">${s.ch}${LET[s.ch].lo}</span> – ${esc(LET[s.ch].h)}</div></div>`:`<div class="fbr"><div><div class="ru">${disp(s.w[0])}</div>${trH(s.w[0])}<div>${esc(s.w[1])}</div></div>${spkB(s.w[0])}</div>`;
+fb=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Nicht ganz.'}</b>${body}</div><button class="btn pri wide" data-act="next">Weiter</button>`}
+return h+opts+fb}
+const corrOf=s=>s.c!=null?s.c:s.kind==='read'?s.w[1]:s.kind==='hear'?s.w[0]:s.ch;
+const fillGap=(r,c,blank)=>r.split('___').map(p=>disp(p)).join(blank?'<span class="gap">___</span>':`<b class="fill">${disp(c)}</b>`);
+function sGap(s,corr,done,ok){const gap=s.kind==='gap';
+let h=gap?`<p class="lbl">Setz die richtige Form ein</p><div class="gsent ru">${fillGap(s.r,corr,!done)}</div><p class="mute" style="margin-top:-4px">${esc(s.de)}</p>`:`<p class="lbl">Frage zum Text</p><div class="fde">${esc(s.q)}</div>`;
+h+=`<div class="opts">${s.opts.map((o,k)=>{let c='opt'+(gap?' ru':'');if(done){if(o===corr)c+=' ok';else if(k===s.ans)c+=' bad'}return`<button class="${c}" data-act="mc" data-k="${k}" ${done?'disabled':''}>${gap?disp(o):esc(o)}</button>`}).join('')}</div>`;
+if(done){const full=gap?s.r.replace('___',corr):'';h+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'Richtig!':'Nicht ganz.'}</b>${gap?`<div class="fbr"><div><div class="ru">${disp(full)}</div>${trH(full)}<div class="small" style="margin-top:4px">${esc(s.why||'')}</div></div>${spkB(full)}</div>`:`<div>Richtig: ${esc(corr)}</div>`}</div><button class="btn pri wide" data-act="next">Weiter</button>`}
+return h}
+function sExpl(s){const m=GR[s.m];return `<p class="lbl">Grammatik · ${esc(m.lv)}</p><h1>${esc(m.t)}</h1><p>${esc(m.i)}</p>
+<div class="scroll"><table class="gt">${m.tb.map((r,ri)=>`<tr>${r.map(c=>ri?`<td class="${/[а-яё]/i.test(c)?'ru':''}">${disp(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>
+<ul class="tips">${m.p.map(x=>`<li>${disp(x)}</li>`).join('')}</ul><div id="aiex">${s.ai?`<div class="card aitxt">${esc(s.ai)}</div>`:''}</div>
+${sampleFn&&sampleOk!==false?`<button class="btn wide" data-act="askex" ${s.busy?'disabled':''} style="margin-bottom:10px">${s.busy?'Claude erklärt …':'Noch unklar? Claude erklärt es mit Beispielen'}</button>`:''}
+<button class="btn pri wide" data-act="next">Zu den Übungen</button>`}
+function sRead(s){const x=s.x,op=i=>s.all||s.op[i];return `<p class="lbl">${esc(x.lv)} · Lesetext</p><h1 class="ru">${disp(x.t)}</h1>
+<div class="row" style="margin-bottom:12px"><button class="btn" data-act="say" data-t="${esc(x.s.map(z=>z[0]).join(' '))}">${SPK} Ganzen Text hören</button><button class="btn" data-act="rall">${s.all?'Übersetzungen aus':'Alles übersetzen'}</button></div>
+<div class="rtext">${x.s.map((z,i)=>`<div class="rs${op(i)?' op':''}"><button class="rsb" data-act="rs" data-k="${i}">${disp(z[0])}</button>${spkB(z[0],'mini')}${op(i)?`${trH(z[0])}<div class="de">${esc(z[1])}</div>`:''}</div>`).join('')}</div>
+<p class="mute small">Lies jeden Satz zuerst laut. Tippe ihn an, wenn du die Übersetzung sehen willst.</p><button class="btn pri wide" data-act="next">Weiter zu den Fragen</button>`}
+function sFlash(s){const c=CM[s.id];const q=s.dir==='de'?`<div class="fde">${esc(c.de)}</div>`:`<div class="big ru" style="margin:0">${disp(c.ru)}</div>`;
+let body;if(!s.shown)body=`<div class="fc card">${q}</div><p class="mute small">${s.dir==='de'?'Sag es zuerst laut auf Russisch, dann aufdecken.':'Lies es laut vor, dann aufdecken.'}</p><button class="btn pri wide" data-act="show">Antwort zeigen</button>`;
+else body=`<div class="fc card">${s.dir==='de'?`<div class="fde">${esc(c.de)}</div><hr><div class="big ru" style="margin:0">${disp(c.ru)}</div>${trH(c.ru)}`:`<div class="big ru" style="margin:0">${disp(c.ru)}</div>${trH(c.ru)}<hr><div class="fde">${esc(c.de)}</div>`}<p style="margin:12px 0 0">${spkB(c.ru,'btn')}</p></div>
+<p class="lbl">Wie gut wusstest du es?</p><div class="rate"><button data-act="rate" data-k="0">Nochmal</button><button data-act="rate" data-k="1">Schwer</button><button data-act="rate" data-k="2">Gut</button><button data-act="rate" data-k="3">Leicht</button></div>`;
+return `<p class="lbl">${s.nw?'<span class="new">Neu</span>':''}${esc(V[c.cat].t)}</p>${body}`}
+function sTiles(s){const sol=SEN[s.si];
+let h=`<p class="lbl">Bau den Satz auf Russisch</p><div class="fde">${esc(sol[0])}</div>
+<div class="ans">${s.ans.length?s.ans.map((ti,k)=>`<button class="tile ru" data-act="un" data-k="${k}" ${s.res?'disabled':''}>${disp(s.tiles[ti].w)}</button>`).join(''):'<span class="mute">Tippe die Wörter unten in der richtigen Reihenfolge an.</span>'}</div>
+<div class="bank">${s.tiles.map((t,k)=>`<button class="tile ru${t.used?' gone':''}" data-act="pick" data-k="${k}" ${t.used||s.res?'disabled':''}>${disp(t.w)}</button>`).join('')}</div>`;
+if(!s.res)h+=`<button class="btn pri wide" data-act="check" ${s.ans.length?'':'disabled'}>Prüfen</button>`;
+else h+=`<div class="fb ${s.res}"><b>${s.res==='ok'?'Richtig! Jetzt laut nachsprechen.':'Fast. So ist es richtig:'}</b><div class="fbr"><div><div class="ru">${disp(sol[1])}</div>${trH(sol[1])}</div>${spkB(sol[1])}</div></div><button class="btn pri wide" data-act="next">Weiter</button>`;
+return h}
+function sDone(){const d=day(),m=Math.floor(d.sec/60);const t=({les:'Lektion geschafft',rev:'Wiederholung fertig',new:'Neue Wörter gelernt',sen:'Runde geschafft',gram:'Grammatik geübt',read:'Text gelesen'}[sess.kind]||'Geschafft')+(sess.kind==='gram'?` · ${sess.score} von ${sess.n} gleich richtig`:'');
+return `<div class="done"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="var(--soft)"/><circle cx="60" cy="60" r="40" fill="var(--blue)"/><path d="m60 34 7.6 15.4 17 2.5-12.3 12 2.9 16.9L60 72.8 44.8 80.8l2.9-16.9-12.3-12 17-2.5z" fill="var(--onblue)"/></svg><h1>Отли́чно!</h1><p class="mute">${t}</p>
+<div class="stat"><div><b>+${sess.xp}</b><span>XP</span></div><div><b>${m}/${ST.set.goal}</b><span>Minuten heute</span></div><div><b>${streak()}</b><span>Tage in Folge</span></div></div>
+<button class="btn pri wide" data-act="x">Fertig</button></div>`}
+function renderSess(){const s=cur(),tot=sess.q.length-1,pct=Math.round(Math.min(sess.i,tot)/tot*100);
+const head=s.t==='done'?'':`<div class="sh"><button class="ic" data-act="x" aria-label="Beenden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><i style="width:${pct}%"></i></div><span class="sxp">+${sess.xp} XP</span></div>`;
+return head+({intro:sIntro,draw:sDraw,mc:sMC,flash:sFlash,tiles:sTiles,expl:sExpl,rtext:sRead,done:sDone}[s.t])(s)}
+
+/* ---------- Zeichenfeld ---------- */
+function setupPad(s){const box=$('#pad'),cg=$('#cg'),ci=$('#ci');if(!box)return;const W=box.clientWidth,H=box.clientHeight,r=window.devicePixelRatio||1;
+for(const c of[cg,ci]){c.width=Math.round(W*r);c.height=Math.round(H*r);c.getContext('2d').setTransform(r,0,0,r,0,0)}
+const ink=getComputedStyle(document.body).color,g=cg.getContext('2d'),x=ci.getContext('2d');
+const font=ST.set.hand==='hand'?'"Marck Script"':'"PT Sans"',fs=Math.round(Math.min(H*.62,W*.42));
+const paint=()=>{g.clearRect(0,0,W,H);g.lineWidth=1.5;g.strokeStyle='rgba(210,58,46,.4)';for(const[y,dash]of[[H*.2,0],[H*.47,1],[H*.76,0]]){g.setLineDash(dash?[6,6]:[]);g.beginPath();g.moveTo(10,y);g.lineTo(W-10,y);g.stroke()}g.setLineDash([]);
+if(s.ghost!==false){g.globalAlpha=.17;g.fillStyle=ink;g.font=`${ST.set.hand==='hand'?400:700} ${fs}px ${font}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(s.ch+LET[s.ch].lo,W/2,H*.76);g.globalAlpha=1}};
+paint();if(document.fonts&&document.fonts.load)document.fonts.load(`${fs}px ${font}`,s.ch).then(paint).catch(()=>{});
+x.lineCap='round';x.lineJoin='round';x.lineWidth=Math.max(6,W/70);x.strokeStyle=ink;x.fillStyle=ink;
+let dn=false,lx=0,ly=0;const pos=e=>{const b=ci.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ci.onpointerdown=e=>{e.preventDefault();dn=true;try{ci.setPointerCapture(e.pointerId)}catch(_){}[lx,ly]=pos(e);x.beginPath();x.arc(lx,ly,x.lineWidth/2,0,7);x.fill()};
+ci.onpointermove=e=>{if(!dn)return;const[px,py]=pos(e);x.beginPath();x.moveTo(lx,ly);x.lineTo(px,py);x.stroke();lx=px;ly=py};
+ci.onpointerup=ci.onpointercancel=()=>{dn=false};
+pad={clear:()=>x.clearRect(0,0,W,H),paint}}
+
+/* ---------- Rendern & Aktionen ---------- */
+const route=()=>{let h=location.hash.slice(1);if(h==='saetze')h='ueben';return VIEWS[h]?h:'heute'};
+function render(){const v=$('#view');document.body.classList.toggle('insess',!!sess);pad=null;rebuildCustom();
+if(sess){v.innerHTML=renderSess();if(cur().t==='draw')setupPad(cur())}
+else{const r=route();v.innerHTML=VIEWS[r]();document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r));document.querySelectorAll('.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'))}
+$('#chips').innerHTML=chips()}
+const ACT={
+les:d=>{const gi=+d.k;start('les',buildLesson(gi),{gi})},
+rev:()=>startRev(),new:d=>startNew(d.k==='x'),sen:()=>startSen(),
+x:()=>{if(sess&&!sess.fin&&sess.i>0)save();sess=null;render();window.scrollTo(0,0)},
+next:()=>next(),
+say:d=>say(d.t||''),
+letter:d=>{const c=d.k,e=EX[c];toast(`${c}${LET[c].lo} – ${LET[c].h}`);say(e[0])},
+mc:d=>{const s=cur();if(s.ans!=null)return;s.ans=+d.k;const corr=corrOf(s),ok=s.opts[s.ans]===corr;tick();if(ok){xp(10);if(!s.re&&sess.score!=null)sess.score++}else requeue(s);if(s.kind==='gap')say(s.r.replace('___',corr));else if(s.w)say(s.w[0]);save();render()},
+gram:d=>startGram(+d.k),gramai:d=>gramAI(+d.k),readt:d=>{const x=RT.find(r=>r.id===d.k);if(x)startRead(x)},readai:()=>readAI(),
+umode:d=>{U.mode=d.k;U.err='';render()},rtopic:d=>{U.rtopic=d.k;render()},
+rs:d=>{const s=cur();s.op[+d.k]=!s.op[+d.k];render()},rall:()=>{const s=cur();s.all=!s.all;render()},
+askex:()=>{const s=cur();if(!sampleFn||s.busy)return;const m=GR[s.m];s.busy=true;render();sampleFn(`Erkläre einem Herkunftssprecher (versteht Russisch gut, spricht unsicher, Deutsch ist seine stärkste Sprache) auf Deutsch das Thema „${m.t}“. Halte dich kurz: zuerst eine Faustregel in 2 bis 3 Sätzen, dann 5 Alltagsbeispiele als „russischer Satz mit Betonungszeichen – deutsche Übersetzung“, dann die zwei häufigsten Fehler. Kein Markdown, keine Sternchen, nur einfache Zeilen mit Bindestrichen.`,{onText:({text})=>{s.ai=text;const el=$('#aiex');if(el)el.innerHTML=`<div class="card aitxt">${esc(text)}</div>`}}).then(r=>{s.ai=r.text}).catch(e=>{const m2=aiErr(e);if(m2)toast(m2)}).finally(()=>{s.busy=false;if(sess&&cur()===s)render()})},
+show:()=>{const s=cur();s.shown=true;say(CM[s.id].ru);render()},
+rate:d=>{const s=cur(),q=+d.k;grade(s.id,q);tick();xp(q?5:2);day().rev++;if(s.nw&&!s.cnt){s.cnt=true;day().nw++}if(q===0)sess.q.splice(sess.q.length-1,0,Object.assign({},s,{shown:false,nw:false,cnt:true}));next(true)},
+pick:d=>{const s=cur(),k=+d.k;if(s.res||s.tiles[k].used)return;s.tiles[k].used=true;s.ans.push(k);render()},
+un:d=>{const s=cur();if(s.res)return;const ti=s.ans.splice(+d.k,1)[0];s.tiles[ti].used=false;render()},
+check:()=>{const s=cur(),sol=SEN[s.si],u=s.ans.map(k=>s.tiles[k].w).join(' ');const ok=[sol[1]].concat(sol[3]||[]).some(a=>norm(a)===norm(u));s.res=ok?'ok':'bad';const r=ST.sen[s.si]||(ST.sen[s.si]={ok:0,bad:0});if(ok)r.ok++;else r.bad++;tick();if(ok){xp(10);day().sen++}else requeue(s);say(sol[1]);save();render()},
+ghost:(d,b)=>{const s=cur();s.ghost=s.ghost===false;if(pad)pad.paint();b.textContent=s.ghost===false?'Vorlage an':'Vorlage aus'},
+clr:()=>{if(pad)pad.clear()},
+hand:()=>{ST.set.hand=ST.set.hand==='hand'?'print':'hand';save();render()},
+set:d=>{const k=d.k;let v=d.v;if(k==='goal'||k==='newDay'||k==='rate')v=+v;else if(k==='stress'||k==='tr'||k==='auto')v=v==='true';ST.set[k]=v;save();render()},
+go:d=>{if(d.m)U.mode=d.m;if(location.hash==='#'+d.k){render();window.scrollTo(0,0)}else location.hash='#'+d.k},
+tmode:d=>{T.mode=d.k;T.err='';render()},
+chat:d=>{if(!sampleFn)return;T.chat={sc:d.k,turns:[],msgs:[]};T.draft='';tTick();chatCall()},
+chatend:()=>{if(T.ctl)T.ctl.abort();T.chat=null;T.err='';T.busy=false;render();window.scrollTo(0,0)},
+send:()=>{const c=T.chat,txt=T.draft.trim();if(!c||!txt||T.busy)return;if(dict&&T.dst!=='idle')dict.stop().catch(()=>{});c.msgs.push({who:'me',text:txt});c.turns.push({role:'user',content:txt});T.draft='';tTick();xpT(5);day().ai++;chatCall()},
+retry:()=>chatCall(),
+stop:()=>{if(T.ctl)T.ctl.abort()},
+tde:d=>{const m=T.chat&&T.chat.msgs[+d.k];if(m){m.showDe=!m.showDe;render()}},
+addw:d=>addWord(d.ru||'',d.de||''),
+ckgo:()=>{if(dict&&T.dst!=='idle')dict.stop().catch(()=>{});ckCheck()},
+ckgen:()=>ckGen(),
+topic:d=>{T.ck.topic=d.k;ckGen()},
+ckfree:()=>{const k=T.ck;k.free=!k.free;k.res=null;T.draft='';T.err='';render()},
+hint:()=>{T.ck.showH=true;render()},
+ckretry:()=>{const k=T.ck;T.draft=k.res?k.res.me:'';k.res=null;render()},
+cknext:()=>{const k=T.ck;k.res=null;T.draft='';T.err='';k.showH=false;if(!k.free){k.i++;if(k.i>=k.list.length){k.i=0;if(sampleFn){ckGen();return}}}render()},
+mic:()=>{if(!dict)return;if(T.dst!=='idle'){dict.stop().catch(()=>{});return}dict.start({language:'ru'}).catch(e=>{const c=e&&e.code;if(c==='not_granted'){dict=null;render();toast('Mikrofon nicht erlaubt. Du kannst weiter tippen.')}else if(c==='unavailable')toast('Diktieren auf Russisch ist hier nicht verfügbar.');else if(c==='rate_limited')toast('Diktieren ist gerade belegt. Versuch es gleich nochmal.');else if(c!=='stopped'&&c!=='dismissed')toast('Diktieren hat nicht geklappt.')})},
+kbt:()=>{T.kb=!T.kb;render()},
+key:d=>{const ta=$('#ta');if(!ta||ta.disabled)return;const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+d.k+ta.value.slice(e);T.draft=ta.value;ta.selectionStart=ta.selectionEnd=s+d.k.length},
+bs:()=>{const ta=$('#ta');if(!ta||ta.disabled)return;let s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;if(s===e&&s>0)s--;ta.value=ta.value.slice(0,s)+ta.value.slice(e);T.draft=ta.value;ta.selectionStart=ta.selectionEnd=s},
+reset:()=>{$('#dlg').hidden=false},dlgno:()=>{$('#dlg').hidden=true},
+resetyes:()=>{const s=ST.set;ST=DEF();ST.set=s;$('#dlg').hidden=true;save();render();toast('Fortschritt zurückgesetzt.')},
+exp:()=>{let c='';try{c=btoa(unescape(encodeURIComponent(JSON.stringify(ST))))}catch(e){toast('Export fehlgeschlagen.');return}const t=$('#imp');const fb=()=>{if(t){t.value=c;t.select()}toast('Code steht im Feld unten. Markieren und kopieren.')};try{navigator.clipboard.writeText(c).then(()=>toast('Code kopiert. Jetzt in der anderen Version einfügen.'),fb)}catch(e){fb()}},
+imp:()=>{const t=$('#imp');const v=(t&&t.value||'').trim();if(!v)return toast('Erst den Code einfügen.');try{const d=JSON.parse(decodeURIComponent(escape(atob(v))));if(!d||typeof d!=='object'||!d.set)throw 0;ST=merge(d);save();render();toast('Fortschritt übernommen.')}catch(e){toast('Der Code ist ungültig oder unvollständig.')}},
+install:()=>{try{desk&&desk.install.request()}catch(e){}}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset,b)});
+window.addEventListener('hashchange',()=>{if(!sess){render();window.scrollTo(0,0)}});
+document.addEventListener('input',e=>{if(e.target.id==='ta')T.draft=e.target.value});
+document.addEventListener('keydown',e=>{if(e.target.id==='ta'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ACT[T.mode==='chat'?'send':'ckgo']();return}if(!sess||e.target.closest('input,textarea'))return;const s=cur();if(e.key==='Enter'){const b=$('#view [data-act="next"],#view [data-act="show"],#view [data-act="check"]:not(:disabled)');if(b){e.preventDefault();b.click()}}else if(s.t==='flash'&&s.shown&&'1234'.includes(e.key)){ACT.rate({k:String(+e.key-1)})}else if(s.t==='mc'&&s.ans==null&&'1234'.includes(e.key)){ACT.mc({k:String(+e.key-1)})}});
+render();
+
+/* ---------- Konto-Speicherung & App ---------- */
+(async()=>{try{const[db,user]=await Promise.all([cu('db'),cu('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/progress');
+const to=setTimeout(()=>{sync='offline';if(!sess&&route()==='einstellungen')render()},10000);const snap=await ref.get();clearTimeout(to);dref=ref;sync='konto';
+const d=snap.exists?snap.data():null;if(d&&(d.ts||0)>(ST.ts||0)){ST=merge(JSON.parse(JSON.stringify(d)));try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}if(!sess)render()}else if(!d||(ST.ts||0)>(d.ts||0))push();if(!sess&&route()==='einstellungen')render()}catch(e){}})();
+try{if(!INCLAUDE()&&window.top===window&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+(async()=>{try{desk=await cu('desktop');if(desk&&desk.install&&await desk.install.state()==='available'){inst=true;if(!sess&&route()==='einstellungen')render()}}catch(e){}})();
+}
+</script>
+</body>
+</html>
