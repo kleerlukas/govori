@@ -438,7 +438,7 @@ function next(noTick){if(!noTick)tick();sess.i++;if(cur().t==='done'&&!sess.fin)
 if(sess.kind==='gram'){day().gr++;if(!sess.ai){const g=ST.gram[sess.mi]||{};if(!g.d)xp(20);ST.gram[sess.mi]={d:1,b:Math.max(g.b||0,sess.score)}}}
 if(sess.kind==='read'){day().gr++;if(sess.rid&&!ST.read[sess.rid]){ST.read[sess.rid]=1;xp(20)}}}save();render();window.scrollTo(0,0)}
 function requeue(s){if(s.re)return;const c=s.t==='tiles'?Object.assign(mkTiles(s.si),{re:true}):Object.assign({},s,{ans:null,re:true});sess.q.splice(sess.q.length-1,0,c)}
-function buildLesson(gi){const g=G[gi],steps=[];for(const ch of g.l)steps.push({t:'intro',ch},{t:'draw',ch});
+function buildLesson(gi){const g=G[gi],steps=[];for(const ch of g.l)steps.push({t:'intro',ch});
 const known=G.slice(0,gi+1).flatMap(x=>x.w);const qs=[];
 for(const w of shuffle(g.w.slice()).slice(0,8))qs.push({t:'mc',kind:'read',w,opts:mkOpts(w[1],known.map(x=>x[1]))});
 for(const w of shuffle(g.w.slice()).slice(0,3))qs.push({t:'mc',kind:'hear',w,opts:mkOpts(w[0],known.map(x=>x[0]))});
@@ -496,7 +496,6 @@ function vSet(){return `<h1>Einstellungen</h1>
 <div class="set"><b>Betonungszeichen (á)</b>${seg('stress',[['true','An'],['false','Aus']])}<p class="mute small" style="margin:6px 0 0">Zeigt, welche Silbe betont wird. Später ausschalten – echte Texte haben keine.</p></div>
 <div class="set"><b>Lesehilfe (lateinische Umschrift)</b>${seg('tr',[['true','An'],['false','Aus']])}<p class="mute small" style="margin:6px 0 0">Schalte sie aus, sobald du das Alphabet kannst.</p></div>
 <div class="set"><b>Sprechtempo</b>${seg('rate',[[0.7,'Langsam'],[0.85,'Mittel'],[1,'Normal']])}</div>
-<div class="set"><b>Nachzeichnen in</b>${seg('hand',[['print','Druckschrift'],['hand','Schreibschrift']])}</div>
 <div class="set"><b>Tutor: dein Niveau beim Sprechen</b>${seg('lvl',[['A','Einfach'],['B','Mittel'],['C','Fortgeschritten']])}<p class="mute small" style="margin:6px 0 0">Bestimmt, wie schwer die Antworten und Übungssätze des Tutors sind.</p></div>
 <div class="set"><b>Tutor im Gespräch</b>${seg('aiq',[['quick','Schnell'],['default','Gründlich']])}<p class="mute small" style="margin:6px 0 0">„Gründlich“ korrigiert genauer, antwortet aber langsamer. Der Satz-Check ist immer gründlich.</p></div>
 <div class="set"><b>Tutor-Antworten vorlesen</b>${seg('auto',[['true','Automatisch'],['false','Nur auf Tippen']])}</div>
